@@ -241,3 +241,26 @@ Texto descriptivo del producto.
 - Accesibilidad de 90 o más
 - Imágenes ligeras y del tamaño en que se muestran
 - Sin librerías ni scripts que no usan
+
+---
+
+### Spec 7: Catálogo Fuente de Verdad y Tarjetas Compactas
+
+#### Qué cambia
+- Reemplazar las 20 fichas en `content/productos/` usando únicamente los productos y datos de `cat_logo_de_productos_y_fuente_de_verdad_para_agy.md`, respetando los nombres exactos de categoría en `build.py` e `index.html`:
+  - `Brows (Cejas)` (3 productos)
+  - `Cabello y Cuidado Capilar` (3 productos)
+  - `Lashing (Pestañas)` (4 productos)
+  - `Mobiliario y Aparatología` (3 productos)
+  - `Skincare Facial & Spa` (3 productos)
+  - `Uñas & Manicura` (4 productos)
+- Reemplazar imágenes externas anteriores por el marcador visual `[PENDIENTE - FOTO]` acompañado del nombre del producto en tarjetas, modal y cotizador (`app.js` y `styles.css`).
+- Compactar y uniformar las tarjetas en `app.js` y `styles.css`: encabezado con categoría en color vino/guinda y código, título serif limitado a 2 líneas, descripción breve truncada a 3 líneas con elipsis (`...`), bloque de precio general de mercado (referencia aproximada en MXN) compacto y pie fijo con botón principal oscuro y botón cuadrado de ojo.
+- Conservar los campos completos (`precio_mercado`, `descripcion`, `especificaciones_tecnicas`, `rendimiento_uso` y `duracion_efecto`) en el modelo de datos y mostrarlos íntegros dentro del modal de detalle (`openProductModal`), manteniendo el cotizador con referencia de mercado sin precios inventados.
+- Retirar filtros de marcas y stock ficticios en `index.html` y `app.js`, manteniendo búsqueda por texto y ordenamiento por catálogo / alfabético.
+
+#### Listo cuando
+- Los 20 productos en display provienen exclusivamente de `cat_logo_de_productos_y_fuente_de_verdad_para_agy.md` con las 6 categorías y conteos exactos.
+- Todas las tarjetas de una misma fila mantienen altura equilibrada, texto sin desbordamientos, descripción truncada y pie fijo.
+- El modal de detalle muestra nombre, precio general del mercado (aprox.), descripción, especificaciones técnicas, rendimiento de uso y duración del efecto.
+- Las imágenes muestran el marcador `[PENDIENTE - FOTO]` y el nombre del producto.

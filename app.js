@@ -33,9 +33,7 @@
 
     activeCategory: 'all',
     searchQuery: '',
-    selectedBrand: 'all',
-    selectedStock: 'all',
-    selectedSort: 'destacados',
+    selectedSort: 'orden-catalogo',
 
     cart: [],
     clientType: 'menudeo',
@@ -139,7 +137,6 @@
 
       renderConfig();
       renderCategoriesNav();
-      renderBrandsDropdown();
     } catch (err) {
       console.error('Error al inicializar catálogo:', err);
       if (DOM.resultsCountText) {
@@ -264,6 +261,21 @@
     });
   }
 
+  function getCategoryName(slug) {
+    const found = state.categories.find(c => c.slug === slug);
+    return found ? found.nombre : (slug || 'Catálogo');
+  }
+
+  function renderPhotoPlaceholder(prod, extraClass = '') {
+    const label = prod.imagen_placeholder || `[PENDIENTE - FOTO] ${prod.nombre || ''}`;
+    return `
+      <div class="img-pendiente-box ${extraClass}" role="img" aria-label="${escapeHtml(label)}">
+        <span class="img-pendiente-tag">[PENDIENTE - FOTO]</span>
+        <span class="img-pendiente-name">${escapeHtml(prod.nombre || '')}</span>
+      </div>
+    `;
+  }
+
   // ==========================================
   // FILTRADO Y ORDENAMIENTO
   // ==========================================
@@ -277,30 +289,23 @@
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
       list = list.filter(p => {
-        const idMatch = (p.id || '').toLowerCase().includes(q);
-        const nameMatch = (p.nombre || '').toLowerCase().includes(q);
-        const brandMatch = (p.marca || '').toLowerCase().includes(q);
-        const descMatch = (p.descripcion || '').toLowerCase().includes(q);
-        return idMatch || nameMatch || brandMatch || descMatch;
+        const haystack = [
+          p.nombre,
+          p.descripcion,
+          p.especificaciones_tecnicas,
+          p.rendimiento_uso,
+          p.duracion_efecto,
+          p.precio_mercado,
+          getCategoryName(p.categoria)
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
       });
     }
 
-    if (state.selectedBrand !== 'all') {
-      list = list.filter(p => p.marca === state.selectedBrand);
-    }
-
-    if (state.selectedStock !== 'all') {
-      list = list.filter(p => (p.estatus || 'disponible') === state.selectedStock);
-    }
-
-    if (state.selectedSort === 'destacados') {
-      list.sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
-    } else if (state.selectedSort === 'precio-asc') {
-      list.sort((a, b) => (a.precio_menudeo || 0) - (b.precio_menudeo || 0));
-    } else if (state.selectedSort === 'precio-desc') {
-      list.sort((a, b) => (b.precio_menudeo || 0) - (a.precio_menudeo || 0));
-    } else if (state.selectedSort === 'nombre-asc') {
-      list.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
+    if (state.selectedSort === 'nombre-asc') {
+      list.sort((a, b) => (a.nombre || '').localeCompare(b.nombre || '', 'es'));
+    } else if (state.selectedSort === 'nombre-desc') {
+      list.sort((a, b) => (b.nombre || '').localeCompare(a.nombre || '', 'es'));
     }
 
     state.filteredProducts = list;
@@ -317,13 +322,11 @@
 
     grid.innerHTML = '';
     const total = state.filteredProducts.length;
-    DOM.resultsCountText.textContent = `Mostrando ${total} insumo${total === 1 ? '' : 's'}`;
+    DOM.resultsCountText.textContent = `Mostrando ${total} producto${total === 1 ? '' : 's'}`;
 
     const hasActiveFilters = state.activeCategory !== 'all' ||
       state.searchQuery.trim() !== '' ||
-      state.selectedBrand !== 'all' ||
-      state.selectedStock !== 'all' ||
-      state.selectedSort !== 'destacados';
+      state.selectedSort !== 'orden-catalogo';
     if (DOM.inlineResetBtn) {
       DOM.inlineResetBtn.style.display = hasActiveFilters && total > 0 ? 'inline-block' : 'none';
     }
@@ -338,27 +341,21 @@
     if (empty) empty.style.display = 'none';
 
     state.filteredProducts.forEach(prod => {
-      const isOutOfStock = (prod.estatus || 'disponible') === 'agotado';
       const card = document.createElement('article');
-      card.className = `product-card ${isOutOfStock ? 'is-out-of-stock' : ''}`;
-
-      const imgSrc = escapeHtml(prod.imagen_url || PLACEHOLDER_IMG);
+      card.className = 'product-card';
+      const catName = getCategoryName(prod.categoria);
+      const mediaHtml = prod.imagen_url
+        ? `<img src="${escapeHtml(prod.imagen_url)}" alt="${escapeHtml(prod.nombre)}" class="card-img" width="400" height="328" loading="lazy" decoding="async">`
+        : renderPhotoPlaceholder(prod);
 
       card.innerHTML = `
-        <div class="card-img-wrapper" data-action="view-detail" role="button" tabindex="0" aria-label="Ver detalles de ${escapeHtml(prod.nombre)}">
-          <img src="${imgSrc}" alt="${escapeHtml(prod.nombre)}" class="card-img" width="400" height="328" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
-          
-          <div class="card-badges">
-            ${prod.destacado ? `<span class="badge-featured">${ICONS.star} Destacado</span>` : '<span></span>'}
-            <span class="badge-stock ${isOutOfStock ? 'agotado' : 'disponible'}">
-              ${isOutOfStock ? 'Agotado (Bajo pedido)' : 'En Existencia'}
-            </span>
-          </div>
+        <div class="card-img-wrapper" data-action="view-detail" role="button" tabindex="0" aria-label="Ver ficha completa de ${escapeHtml(prod.nombre)}">
+          ${mediaHtml}
         </div>
 
         <div class="card-body">
           <div class="card-meta">
-            <span class="card-brand">${escapeHtml(prod.marca || 'D-BEAUTY')}</span>
+            <span class="card-brand">${escapeHtml(catName)}</span>
             <span class="card-id">${escapeHtml(prod.id || '')}</span>
           </div>
 
@@ -366,28 +363,15 @@
           <p class="card-desc">${escapeHtml(prod.descripcion || '')}</p>
 
           <div class="card-pricing">
-            <div class="price-menudeo-row">
-              <span class="price-amount tabular-nums">$${formatPrice(prod.precio_menudeo)}</span>
-              <span class="price-label">MXN menudeo</span>
-            </div>
-            ${prod.precio_mayoreo_sugerido ? `
-              <div class="price-mayoreo-badge tabular-nums">
-                Mayoreo aprox: <strong>$${formatPrice(prod.precio_mayoreo_sugerido)}</strong> (desde ${prod.piezas_minimo_mayoreo || 3} pzas)
-              </div>
-            ` : ''}
+            <span class="field-label">Precio en general del mercado (aprox.):</span>
+            <p class="card-market-price tabular-nums" title="${escapeHtml(prod.precio_mercado || '')}">${escapeHtml(prod.precio_mercado || '[PENDIENTE]')}</p>
           </div>
 
           <div class="card-actions">
-            ${isOutOfStock ? `
-              <button class="btn btn-out-of-stock" data-action="ask-whatsapp" title="Consultar reabastecimiento por WhatsApp">
-                ${ICONS.whatsapp} <span>Consultar pedido</span>
-              </button>
-            ` : `
-              <button class="btn btn-add-cart" data-action="add-cart">
-                ${ICONS.cart} <span>Agregar</span>
-              </button>
-            `}
-            <button class="btn btn-details" data-action="view-detail" title="Ver especificaciones técnicas" aria-label="Ver especificaciones técnicas de ${escapeHtml(prod.nombre)}">
+            <button class="btn btn-add-cart" data-action="add-cart">
+              ${ICONS.cart} <span>Agregar al cotizador</span>
+            </button>
+            <button class="btn btn-details" data-action="view-detail" title="Ver ficha completa" aria-label="Ver ficha completa de ${escapeHtml(prod.nombre)}">
               ${ICONS.eye}
             </button>
           </div>
@@ -400,8 +384,6 @@
           openProductModal(prod);
         } else if (action === 'add-cart') {
           addToCart(prod, 1);
-        } else if (action === 'ask-whatsapp') {
-          inquireOutOfStockOnWhatsApp(prod);
         }
       };
 
@@ -436,102 +418,70 @@
   function openProductModal(prod) {
     if (!DOM.modalProductDetails) return;
     state.lastFocusedElement = document.activeElement;
-    const isOutOfStock = (prod.estatus || 'disponible') === 'agotado';
-    const imgSrc = escapeHtml(prod.imagen_url || PLACEHOLDER_IMG);
-
-    let specsHtml = '';
-    if (prod.especificaciones && Array.isArray(prod.especificaciones) && prod.especificaciones.length > 0) {
-      specsHtml = `
-        <h3 class="modal-desc-title">Especificaciones Técnicas</h3>
-        <ul class="modal-specs-list">
-          ${prod.especificaciones.map(s => `
-            <li>
-              <strong>${escapeHtml(s.label || 'Detalle')}:</strong>
-              <span>${escapeHtml(s.val || '')}</span>
-            </li>
-          `).join('')}
-        </ul>
-      `;
-    }
+    const catName = getCategoryName(prod.categoria);
+    const mediaHtml = prod.imagen_url
+      ? `<img src="${escapeHtml(prod.imagen_url)}" alt="${escapeHtml(prod.nombre)}" class="modal-img" width="440" height="440" decoding="async">`
+      : renderPhotoPlaceholder(prod, 'img-pendiente-box--modal');
 
     DOM.modalProductDetails.innerHTML = `
       <div class="modal-grid">
         <div class="modal-img-wrap">
-          <img src="${imgSrc}" alt="${escapeHtml(prod.nombre)}" class="modal-img" width="440" height="440" decoding="async" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+          ${mediaHtml}
         </div>
 
         <div class="modal-info">
           <div class="modal-meta">
-            <span>${escapeHtml(prod.marca || 'D-BEAUTY')}</span>
-            <span>•</span>
-            <span>Ref: ${escapeHtml(prod.id || '')}</span>
+            <span>${escapeHtml(catName)}</span>
           </div>
 
           <h2 class="modal-title" id="modalProductTitle">${escapeHtml(prod.nombre)}</h2>
 
           <div class="modal-prices">
-            <div class="modal-menudeo-price tabular-nums">$${formatPrice(prod.precio_menudeo)} MXN <small style="font-size:0.8rem; font-weight:normal; color:var(--color-gray);">(Precio menudeo de lista)</small></div>
-            ${prod.precio_mayoreo_sugerido ? `
-              <div class="modal-mayoreo-info tabular-nums">
-                <strong>Precio Mayoreo Sugerido:</strong> $${formatPrice(prod.precio_mayoreo_sugerido)} MXN a partir de ${prod.piezas_minimo_mayoreo || 3} unidades.
-              </div>
-            ` : ''}
-            <div style="margin-top: 8px;">
-              <span class="badge-stock ${isOutOfStock ? 'agotado' : 'disponible'}">
-                ${isOutOfStock ? 'Agotado temporalmente en bodega' : 'En existencia para entrega inmediata'}
-              </span>
-            </div>
+            <div class="modal-market-label">Precio en general del mercado (referencia aproximada en MXN)</div>
+            <div class="modal-market-value tabular-nums">${escapeHtml(prod.precio_mercado || '[PENDIENTE]')}</div>
           </div>
 
           <h3 class="modal-desc-title">Descripción</h3>
-          <p class="modal-desc">${escapeHtml(prod.descripcion || 'Sin descripción disponible.')}</p>
+          <p class="modal-desc">${escapeHtml(prod.descripcion || '')}</p>
 
-          ${specsHtml}
+          <h3 class="modal-desc-title">Especificaciones técnicas</h3>
+          <p class="modal-desc">${escapeHtml(prod.especificaciones_tecnicas || '')}</p>
+
+          <h3 class="modal-desc-title">Rendimiento de uso</h3>
+          <p class="modal-desc">${escapeHtml(prod.rendimiento_uso || '')}</p>
+
+          <h3 class="modal-desc-title">Duración del efecto</h3>
+          <p class="modal-desc">${escapeHtml(prod.duracion_efecto || '')}</p>
 
           <div class="modal-actions">
-            ${isOutOfStock ? `
-              <button class="btn btn-whatsapp-checkout" id="modalAskWaBtn" style="width:100%;">
-                ${ICONS.whatsapp} <span>Consultar disponibilidad / Pedir bajo demanda</span>
-              </button>
-            ` : `
-              <div class="qty-control">
-                <button type="button" class="qty-btn" id="modalQtyMinus" aria-label="Disminuir cantidad">-</button>
-                <input type="number" class="qty-input tabular-nums" id="modalQtyInput" value="1" min="1" max="99" aria-label="Cantidad">
-                <button type="button" class="qty-btn" id="modalQtyPlus" aria-label="Aumentar cantidad">+</button>
-              </div>
-              <button class="btn btn-add-cart" id="modalAddToCartBtn" style="flex:1;">
-                ${ICONS.cart} Agregar al Cotizador
-              </button>
-            `}
+            <div class="qty-control">
+              <button type="button" class="qty-btn" id="modalQtyMinus" aria-label="Disminuir cantidad">-</button>
+              <input type="number" class="qty-input tabular-nums" id="modalQtyInput" value="1" min="1" max="99" aria-label="Cantidad">
+              <button type="button" class="qty-btn" id="modalQtyPlus" aria-label="Aumentar cantidad">+</button>
+            </div>
+            <button class="btn btn-add-cart" id="modalAddToCartBtn" style="flex:1;">
+              ${ICONS.cart} Agregar al Cotizador
+            </button>
           </div>
         </div>
       </div>
     `;
 
-    if (!isOutOfStock) {
-      const qtyInput = document.getElementById('modalQtyInput');
-      qtyInput.addEventListener('change', () => {
-        qtyInput.value = clampQty(qtyInput.value);
-      });
-      document.getElementById('modalQtyMinus').addEventListener('click', () => {
-        qtyInput.value = clampQty(parseInt(qtyInput.value, 10) - 1);
-      });
-      document.getElementById('modalQtyPlus').addEventListener('click', () => {
-        qtyInput.value = clampQty(parseInt(qtyInput.value, 10) + 1);
-      });
-      document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
-        const qty = clampQty(qtyInput.value);
-        addToCart(prod, qty);
-        closeProductModal();
-      });
-    } else {
-      const askBtn = document.getElementById('modalAskWaBtn');
-      if (askBtn) {
-        askBtn.addEventListener('click', () => {
-          inquireOutOfStockOnWhatsApp(prod);
-        });
-      }
-    }
+    const qtyInput = document.getElementById('modalQtyInput');
+    qtyInput.addEventListener('change', () => {
+      qtyInput.value = clampQty(qtyInput.value);
+    });
+    document.getElementById('modalQtyMinus').addEventListener('click', () => {
+      qtyInput.value = clampQty(parseInt(qtyInput.value, 10) - 1);
+    });
+    document.getElementById('modalQtyPlus').addEventListener('click', () => {
+      qtyInput.value = clampQty(parseInt(qtyInput.value, 10) + 1);
+    });
+    document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+      const qty = clampQty(qtyInput.value);
+      addToCart(prod, qty);
+      closeProductModal();
+    });
 
     DOM.productModal.style.display = 'flex';
     DOM.productModal.setAttribute('aria-hidden', 'false');
@@ -562,11 +512,10 @@
       state.cart.push({
         id: prod.id,
         nombre: prod.nombre,
-        marca: prod.marca,
-        precio_menudeo: prod.precio_menudeo || 0,
-        precio_mayoreo_sugerido: prod.precio_mayoreo_sugerido || prod.precio_menudeo,
-        piezas_minimo_mayoreo: prod.piezas_minimo_mayoreo || 3,
-        imagen_url: prod.imagen_url,
+        categoria: prod.categoria,
+        precio_mercado: prod.precio_mercado || '[PENDIENTE]',
+        imagen_placeholder: prod.imagen_placeholder || `[PENDIENTE - FOTO] ${prod.nombre}`,
+        imagen_url: prod.imagen_url || '',
         quantity: safeQty
       });
     }
@@ -651,34 +600,19 @@
 
     DOM.cartItemsList.innerHTML = '';
     const isWholesale = state.clientType === 'mayoreo';
-    let subtotal = 0;
 
     state.cart.forEach(item => {
-      const minPieces = item.piezas_minimo_mayoreo || 3;
-      const hasWholesalePrice = item.precio_mayoreo_sugerido && item.precio_mayoreo_sugerido < item.precio_menudeo;
-      const qualifiesWholesale = isWholesale && hasWholesalePrice && item.quantity >= minPieces;
-      const unitPrice = qualifiesWholesale ? item.precio_mayoreo_sugerido : item.precio_menudeo;
-      const itemSubtotal = unitPrice * item.quantity;
-      subtotal += itemSubtotal;
-
-      let wholesaleCueHtml = '';
-      if (isWholesale && hasWholesalePrice) {
-        if (qualifiesWholesale) {
-          wholesaleCueHtml = `<div class="cart-item-wholesale is-applied tabular-nums">Mayoreo aplicado ($${formatPrice(item.precio_mayoreo_sugerido)} c/u)</div>`;
-        } else {
-          const missing = minPieces - item.quantity;
-          wholesaleCueHtml = `<div class="cart-item-wholesale tabular-nums">Falta${missing === 1 ? '' : 'n'} ${missing} pza${missing === 1 ? '' : 's'} para mayoreo ($${formatPrice(item.precio_mayoreo_sugerido)})</div>`;
-        }
-      }
+      const mediaHtml = item.imagen_url
+        ? `<img src="${escapeHtml(item.imagen_url)}" class="cart-item-img" alt="${escapeHtml(item.nombre)}" width="68" height="68" loading="lazy" decoding="async">`
+        : `<div class="cart-item-img cart-item-img--placeholder" role="img" aria-label="${escapeHtml(item.imagen_placeholder || `[PENDIENTE - FOTO] ${item.nombre}`)}"><span>[PENDIENTE - FOTO]</span></div>`;
 
       const div = document.createElement('div');
       div.className = 'cart-item';
       div.innerHTML = `
-        <img src="${escapeHtml(item.imagen_url || PLACEHOLDER_IMG)}" class="cart-item-img" alt="${escapeHtml(item.nombre)}" width="68" height="68" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+        ${mediaHtml}
         <div class="cart-item-details">
           <h3 class="cart-item-title" title="${escapeHtml(item.nombre)}">${escapeHtml(item.nombre)}</h3>
-          <div class="cart-item-price tabular-nums">$${formatPrice(unitPrice)} c/u</div>
-          ${wholesaleCueHtml}
+          <div class="cart-item-price">${escapeHtml(item.precio_mercado || '[PENDIENTE]')}</div>
           
           <div class="cart-item-controls">
             <div class="cart-qty-group">
@@ -700,12 +634,12 @@
 
     if (DOM.cartSubtotalLabel) {
       DOM.cartSubtotalLabel.textContent = isWholesale
-        ? 'Subtotal estimado (mayoreo):'
-        : 'Subtotal estimado (menudeo):';
+        ? 'Cotización estimada (mayoreo):'
+        : 'Cotización estimada (menudeo):';
     }
 
     if (DOM.cartSubtotal) {
-      DOM.cartSubtotal.textContent = `$${formatPrice(subtotal)} MXN`;
+      DOM.cartSubtotal.textContent = 'Por cotizar según referencia de mercado';
     }
 
     if (DOM.cartWholesaleNote) {
@@ -754,19 +688,15 @@
     state.customerLocation = customerLocation;
     saveCustomerData();
 
-    let subtotal = 0;
     const itemsLines = state.cart.map(item => {
-      const itemSubtotal = item.precio_menudeo * item.quantity;
-      subtotal += itemSubtotal;
-      return `• ${item.quantity}x ${item.nombre} (Ref: ${item.id}) - $${formatPrice(item.precio_menudeo)} c/u`;
+      return `• ${item.quantity}x ${item.nombre} — Ref. mercado: ${item.precio_mercado || '[PENDIENTE]'}`;
     }).join('\n');
 
     const msg = [
-      '🌸 *¡Hola D-BEAUTY! Me interesa ordenar/cotizar los siguientes productos:*',
+      '🌸 *¡Hola D-BEAUTY! Me interesa cotizar los siguientes productos:*',
       '--------------------------------------------------',
       itemsLines,
       '--------------------------------------------------',
-      `💰 *Total estimado (menudeo):* $${formatPrice(subtotal)} MXN`,
       `🏷️ *Modalidad de compra:* ${isWholesale ? '[x] Dueña de Negocio (Mayoreo) 💼' : '[x] Menudeo / Consumo personal ✨'}`,
       `👤 *Nombre / Salón:* ${customerName}`,
       `📦 *Destino de envío:* ${customerLocation}`,
@@ -842,15 +772,11 @@
   function resetAllFilters() {
     state.activeCategory = 'all';
     state.searchQuery = '';
-    state.selectedBrand = 'all';
-    state.selectedStock = 'all';
-    state.selectedSort = 'destacados';
+    state.selectedSort = 'orden-catalogo';
 
     if (DOM.searchInput) DOM.searchInput.value = '';
     if (DOM.clearSearchBtn) DOM.clearSearchBtn.style.display = 'none';
-    if (DOM.brandSelect) DOM.brandSelect.value = 'all';
-    if (DOM.stockSelect) DOM.stockSelect.value = 'all';
-    if (DOM.sortSelect) DOM.sortSelect.value = 'destacados';
+    if (DOM.sortSelect) DOM.sortSelect.value = 'orden-catalogo';
 
     updateActiveCategoryUI();
     applyFilters();

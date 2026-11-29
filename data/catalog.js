@@ -25,7 +25,7 @@ window.__CATALOG_DATA__ = {
     },
     {
       "slug": "cabello",
-      "nombre": "Cabello & Cuidado Capilar",
+      "nombre": "Cabello y Cuidado Capilar",
       "total_productos": 3
     },
     {
@@ -35,7 +35,7 @@ window.__CATALOG_DATA__ = {
     },
     {
       "slug": "mobiliario",
-      "nombre": "Mobiliario & Aparatología",
+      "nombre": "Mobiliario y Aparatología",
       "total_productos": 3
     },
     {
@@ -49,642 +49,308 @@ window.__CATALOG_DATA__ = {
       "total_productos": 4
     }
   ],
-  "marcas": [
-    "D-Beauty Lux",
-    "D-Beauty Pro",
-    "D-Beauty Tech",
-    "DermaLab Pro",
-    "GlowBeam",
-    "Iconsign",
-    "KeraLiss Pro",
-    "Mia Secret",
-    "Nagaraku",
-    "Organic Nails",
-    "RefectoCil",
-    "Sky Glue",
-    "SunUV"
-  ],
+  "marcas": [],
   "total_productos": 20,
   "productos": [
     {
-      "id": "BROW-001",
-      "nombre": "Kit Completo de Laminado de Cejas Iconsign Pro",
+      "id": "BROWS-01",
+      "nombre": "Kit de Laminación y Planchado de Cejas Profesional",
       "categoria": "brows",
-      "marca": "Iconsign",
-      "precio_menudeo": 420,
-      "precio_mayoreo_sugerido": 340,
-      "piezas_minimo_mayoreo": 3,
+      "precio_mercado": "$298.00 MXN – $650.00 MXN (kits estándar/profesionales; kits de marca importada de alta gama pueden superar los $2,000.00 MXN)",
+      "especificaciones_tecnicas": "Sistema multifase en frascos/sobres (paso de levantamiento/ondulación, paso fijador/neutralizante y acondicionador/queratina), uso tópico profesional externo; conservar cerrado y lejos de luz solar directa.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 15 y 25 servicios por kit, según grosor del vello y cantidad aplicada por sesión.",
+      "duracion_efecto": "Aproximación de uso profesional: de 4 a 6 semanas, sujeta al ciclo de crecimiento del vello y cuidados posteriores de la clienta.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Kit de Laminación y Planchado de Cejas Profesional",
+      "descripcion": "Sistema de lociones y pasos formulados para alinear, suavizar y fijar el vello de la ceja, logrando un efecto peinado y de mayor densidad visual en cabina.",
+      "especificaciones": [],
+      "_archivo": "content/productos/brows/brows-01-kit-de-laminacion-y-planchado-de-cejas-profesional.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1597225244660-1cd128c64284?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Kit profesional para planchado y laminado de cejas. Corrige cejas rebeldes y aporta volumen, dirección y efecto peinado de pluma de larga duración (hasta 6 semanas). Rinde de 15 a 20 aplicaciones.",
-      "especificaciones": [
-        {
-          "label": "Incluye",
-          "val": "Loción limpiadora (#1), Agente permanente (#2), Agente fijador (#3), Aceite nutricional (#4), Pegamento para cejas y microcepillos aplicadores"
-        },
-        {
-          "label": "Rendimiento",
-          "val": "15 a 20 servicios"
-        },
-        {
-          "label": "Duración del efecto",
-          "val": "4 a 6 semanas"
-        }
-      ],
-      "_archivo": "content/productos/brows/BROW-001-kit-laminado-iconsign.md"
+      "destacado": false
     },
     {
-      "id": "BROW-002",
-      "nombre": "Tinte para Cejas y Pestañas RefectoCil Castaño Natural No. 3",
+      "id": "BROWS-02",
+      "nombre": "Tinte en Gel / Henna para Cejas Profesional",
       "categoria": "brows",
-      "marca": "RefectoCil",
-      "precio_menudeo": 260,
-      "precio_mayoreo_sugerido": 210,
-      "piezas_minimo_mayoreo": 4,
+      "precio_mercado": "$99.00 MXN – $450.00 MXN (presentación individual de 10 ml a 15 ml o frasco de pigmento)",
+      "especificaciones_tecnicas": "Fórmula en gel o polvo pigmentario para mezclar con solución activadora/agua destilada según fabricante; presentación de 10 ml – 15 ml; requiere prueba de sensibilidad previa.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 25 y 40 aplicaciones por envase, dependiendo de la densidad de la ceja y el efecto de sombreado deseado.",
+      "duracion_efecto": "Aproximación de uso profesional: hasta 2 a 4 semanas en el vello y de 4 a 10 días de tinción en piel, según tipo de cutis y rutina de limpieza facial.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Tinte en Gel / Henna para Cejas Profesional",
+      "descripcion": "Pigmento cosmético diseñado para teñir el vello de la ceja y aportar sombreado temporal sobre la piel para definir el diseño y equilibrar asimetrías.",
+      "especificaciones": [],
+      "_archivo": "content/productos/brows/brows-02-tinte-en-gel-henna-para-cejas-profesional.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Tinte profesional de origen austriaco líder a nivel mundial. Pigmentación intensa, homogénea y duradera que define la mirada cubriendo 100% de canas y vello claro.",
-      "especificaciones": [
-        {
-          "label": "Tono",
-          "val": "Castaño Natural (No. 3)"
-        },
-        {
-          "label": "Contenido",
-          "val": "Tubo de 15 ml (aproximadamente 30 aplicaciones)"
-        },
-        {
-          "label": "Duración en vello",
-          "val": "Hasta 6 semanas"
-        },
-        {
-          "label": "A prueba de agua y manchas",
-          "val": "Sí"
-        }
-      ],
-      "_archivo": "content/productos/brows/BROW-002-tinte-refectocil-castano.md"
+      "destacado": false
     },
     {
-      "id": "BROW-003",
-      "nombre": "Pasta Blanca para Diseño y Visagismo de Cejas (Mapping Paste)",
+      "id": "BROWS-03",
+      "nombre": "Pinza de Precisión para Diseño y Depilación de Cejas",
       "categoria": "brows",
-      "marca": "D-Beauty Pro",
-      "precio_menudeo": 130,
-      "precio_mayoreo_sugerido": 95,
-      "piezas_minimo_mayoreo": 5,
+      "precio_mercado": "$89.00 MXN – $250.00 MXN (pieza individual o set básico profesional)",
+      "especificaciones_tecnicas": "Acero inoxidable de grado cosmético o quirúrgico, punta alineada de cierre uniforme, acabado anticorrosivo apto para sanitización entre clientas.",
+      "rendimiento_uso": "Aproximación de uso profesional: uso continuo de larga vida útil (meses o años) con sanitización adecuada y evitando caídas que desalineen la punta.",
+      "duracion_efecto": "Aproximación de uso profesional: de 2 a 4 semanas hasta que el nuevo vello alcance longitud visible para retoque.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Pinza de Precisión para Diseño y Depilación de Cejas",
+      "descripcion": "Herramienta manual de punta biselada o de precisión para extraer vello desde el folículo con control en zonas delicadas del arco superciliar.",
+      "especificaciones": [],
+      "_archivo": "content/productos/brows/brows-03-pinza-de-precision-para-diseno-y-depilacion-de-cej.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Pasta hipoalergénica de alta densidad ideal para trazar líneas de simetría antes de aplicar henna, tinte o microblading. Crea una barrera que previene escurrimientos y asegura trazos limpios e impecables.",
-      "especificaciones": [
-        {
-          "label": "Contenido",
-          "val": "Tarro de 15 g"
-        },
-        {
-          "label": "Color",
-          "val": "Blanco puro opaco"
-        },
-        {
-          "label": "Textura",
-          "val": "Suave y cremosa, fácil de retirar con agua micelar o paño húmedo"
-        }
-      ],
-      "_archivo": "content/productos/brows/BROW-003-pasta-diseno-visagismo.md"
+      "destacado": false
     },
     {
-      "id": "CAB-001",
-      "nombre": "Tratamiento Botox Capilar Reestructurante Profundo 1 Litro",
+      "id": "CABELLO-01",
+      "nombre": "Tratamiento Capilar Alisante / Keratina Profesional (1 Litro)",
       "categoria": "cabello",
-      "marca": "KeraLiss Pro",
-      "precio_menudeo": 650,
-      "precio_mayoreo_sugerido": 520,
-      "piezas_minimo_mayoreo": 2,
+      "precio_mercado": "$1,200.00 MXN – $2,500.00 MXN (botella de 1 L para uso de salón)",
+      "especificaciones_tecnicas": "Presentación de 1,000 ml (1 L); fórmula con agentes acondicionadores, aminoácidos/queratina o ácidos alisantes según variante; requiere aplicación profesional con secadora y plancha.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 8 y 15 servicios por litro, variando según largo y abundancia del cabello.",
+      "duracion_efecto": "Aproximación de uso profesional: de 2 a 4 meses con mantenimiento con shampoo sin sulfatos ni cloruro de sodio.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Tratamiento Capilar Alisante / Keratina Profesional (1 Litro)",
+      "descripcion": "Tratamiento capilar intensivo de uso en salón orientado a reducir el frizz, aportar suavidad y disciplinar la fibra capilar tras el sellado térmico.",
+      "especificaciones": [],
+      "_archivo": "content/productos/cabello/cabello-01-tratamiento-capilar-alisante-keratina-profesional-.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Fórmula intensiva con aminoácidos, ácido hialurónico y colágeno hidrolizado diseñada para sellar cutículas abiertas, eliminar el frizz y restaurar cabello procesado o decolorado.",
-      "especificaciones": [
-        {
-          "label": "Presentación",
-          "val": "Botella de 1,000 ml"
-        },
-        {
-          "label": "Beneficio",
-          "val": "Reducción de volumen al 80%, brillo espejo y suavidad sedosa"
-        },
-        {
-          "label": "Aplicaciones estimadas",
-          "val": "20 a 25 cabelleras medias"
-        }
-      ],
-      "_archivo": "content/productos/cabello/CAB-001-botox-capilar-1l.md"
+      "destacado": false
     },
     {
-      "id": "CAB-002",
-      "nombre": "Kit Keratina Brasileña Alaciado Orgánico Sin Formol 500ml",
+      "id": "CABELLO-02",
+      "nombre": "Shampoo Matizador Profesional para Cabello Decolorado o Rubio",
       "categoria": "cabello",
-      "marca": "KeraLiss Pro",
-      "precio_menudeo": 890,
-      "precio_mayoreo_sugerido": 740,
-      "piezas_minimo_mayoreo": 2,
+      "precio_mercado": "$220.00 MXN – $550.00 MXN (presentaciones de 300 ml a 1 L en línea profesional)",
+      "especificaciones_tecnicas": "Formulación líquida con pigmentos violetas o azules; presentaciones habituales de 500 ml a 1,000 ml; tiempo de pose breve para evitar saturación de color.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 30 y 60 lavados o aplicaciones en salón/casa según volumen de cabello y formato del envase.",
+      "duracion_efecto": "Aproximación de uso profesional: de 1 a 2 semanas por sesión de matizado, dependiendo de la frecuencia de lavado y porosidad del cabello.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Shampoo Matizador Profesional para Cabello Decolorado o Rubio",
+      "descripcion": "Limpiador capilar pigmentado formulado para neutralizar reflejos amarillos o naranjas no deseados en cabellos rubios, decolorados, con mechas o canas.",
+      "especificaciones": [],
+      "_archivo": "content/productos/cabello/cabello-02-shampoo-matizador-profesional-para-cabello-decolor.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1560869713-7d0a29430803?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Alaciado progresivo termodinámico libre de vapores tóxicos y sin formol. Compatible con cabellos teñidos y decolorados. Deja el cabello lacio natural con movimiento y brillo radiante hasta por 4 meses.",
-      "especificaciones": [
-        {
-          "label": "Incluye",
-          "val": "Shampoo Antirresiduos Paso 1 (250ml) + Tratamiento Alaciador Paso 2 (500ml)"
-        },
-        {
-          "label": "Durabilidad",
-          "val": "3 a 5 meses con cuidados posteriores adecuados"
-        },
-        {
-          "label": "Aroma",
-          "val": "Frutos rojos (sin olores irritantes)"
-        }
-      ],
-      "_archivo": "content/productos/cabello/CAB-002-keratina-organica-500ml.md"
+      "destacado": false
     },
     {
-      "id": "CAB-003",
-      "nombre": "Protector Térmico Antifrizz Argán & Keratina 250ml",
+      "id": "CABELLO-03",
+      "nombre": "Aceite Capilar Nutritivo de Argán para Salón",
       "categoria": "cabello",
-      "marca": "D-Beauty Pro",
-      "precio_menudeo": 220,
-      "precio_mayoreo_sugerido": 175,
-      "piezas_minimo_mayoreo": 4,
+      "precio_mercado": "$250.00 MXN – $950.00 MXN (según tamaño del frasco y línea profesional)",
+      "especificaciones_tecnicas": "Aceite cosmético con extracto/aceite de argán y emolientes ligeros; envase con dosificador (gotero o pump) de 50 ml a 120 ml aproximadamente.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 60 y 120 aplicaciones (1 a 3 gotas o disparos por servicio según largo y densidad).",
+      "duracion_efecto": "Aproximación de uso profesional: hasta el siguiente lavado capilar (24 a 72 horas de suavidad y brillo inmediato).",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Aceite Capilar Nutritivo de Argán para Salón",
+      "descripcion": "Óleo de acabado y nutrición capilar enfocado en aportar brillo, suavidad y control de frizz en medios y puntas sin apelmazar.",
+      "especificaciones": [],
+      "_archivo": "content/productos/cabello/cabello-03-aceite-capilar-nutritivo-de-argan-para-salon.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Bifase protector contra altas temperaturas de planchas, tenazas y secadoras (hasta 230°C / 450°F). Crea una microcapa protectora que retiene la humedad interna del cabello sin dejar residuo pesado.",
-      "especificaciones": [
-        {
-          "label": "Contenido",
-          "val": "Frasco con atomizador de 250 ml"
-        },
-        {
-          "label": "Protección térmica",
-          "val": "Hasta 230°C / 450°F"
-        },
-        {
-          "label": "Beneficio extra",
-          "val": "Filtro UV contra rayos solares y agentes contaminantes"
-        }
-      ],
-      "_archivo": "content/productos/cabello/CAB-003-protector-termico-250ml.md"
+      "destacado": false
     },
     {
-      "id": "LASH-001",
-      "nombre": "Adhesivo Sky Zone Tapa Roja 5ml",
+      "id": "LASHING-01",
+      "nombre": "Blíster de Extensiones de Pestañas Mink Sintético (1D / Clásicas)",
       "categoria": "lashing",
-      "marca": "Sky Glue",
-      "precio_menudeo": 320,
-      "precio_mayoreo_sugerido": 260,
-      "piezas_minimo_mayoreo": 3,
+      "precio_mercado": "$180.00 MXN – $450.00 MXN (blíster individual de 12 a 16 líneas)",
+      "especificaciones_tecnicas": "Fibra PBT tipo mink sintético, curvaturas habituales (C, CC, D), grosores comunes (0.10 mm – 0.15 mm) y longitudes mixtas o únicas (8 mm – 14 mm); tira adhesiva removible.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 6 y 10 aplicaciones completas o retoques por blíster, según densidad natural de la clienta.",
+      "duracion_efecto": "Aproximación de uso profesional: de 3 a 4 semanas antes de requerir mantenimiento/relleno, acorde al ciclo natural de la pestaña.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Blíster de Extensiones de Pestañas Mink Sintético (1D / Clásicas)",
+      "descripcion": "Fibras sintéticas ligeras con acabado mate o semimate diseñadas para aplicación pelo a pelo (técnica clásica) con curvaturas y longitudes uniformes.",
+      "especificaciones": [],
+      "_archivo": "content/productos/lashing/lashing-01-blister-de-extensiones-de-pestanas-mink-sintetico-.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Adhesivo profesional de secado rápido y fijación ultra duradera para aplicaciones de extensiones de pestañas pelo a pelo y volumen. Fórmula con baja emisión de vapores para mayor comodidad de la clienta.",
-      "especificaciones": [
-        {
-          "label": "Contenido",
-          "val": "5 ml"
-        },
-        {
-          "label": "Tiempo de secado",
-          "val": "1 a 2 segundos"
-        },
-        {
-          "label": "Retención",
-          "val": "5 a 7 semanas"
-        },
-        {
-          "label": "Humedad recomendada",
-          "val": "45% - 65%"
-        },
-        {
-          "label": "Temperatura ideal",
-          "val": "19°C - 24°C"
-        },
-        {
-          "label": "Nivel",
-          "val": "Profesional intermedio / avanzado"
-        }
-      ],
-      "_archivo": "content/productos/lashing/LASH-001-adhesivo-sky.md"
+      "destacado": false
     },
     {
-      "id": "LASH-002",
-      "nombre": "Blister Nagaraku Curvatura D Mix (7-15mm)",
+      "id": "LASHING-02",
+      "nombre": "Adhesivo Profesional para Extensiones de Pestañas",
       "categoria": "lashing",
-      "marca": "Nagaraku",
-      "precio_menudeo": 180,
-      "precio_mayoreo_sugerido": 145,
-      "piezas_minimo_mayoreo": 5,
+      "precio_mercado": "$250.00 MXN – $690.00 MXN (frasco de 5 ml para uso profesional)",
+      "especificaciones_tecnicas": "Presentación de 5 ml; tiempo de secado aproximado de 0.5 a 2 segundos según fórmula; requiere condiciones controladas de humedad y temperatura y agitación previa.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 40 y 80 aplicaciones por frasco de 5 ml, según frecuencia de cambio de gota durante la jornada.",
+      "duracion_efecto": "Aproximación de uso profesional: retención estimada de 4 a 7 semanas con higiene diaria adecuada y aislamiento correcto.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Adhesivo Profesional para Extensiones de Pestañas",
+      "descripcion": "Pegamento cosmético de secado rápido formulado para unir extensiones a la pestaña natural en cabina, disponible en versiones de retención prolongada o para ojos sensibles.",
+      "especificaciones": [],
+      "_archivo": "content/productos/lashing/lashing-02-adhesivo-profesional-para-extensiones-de-pestanas.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Fibras sintéticas premium de acabado mate aterciopelado. Excelente elasticidad y retención de curvatura. Caja mixta perfecta para cabina con longitudes desde 7mm hasta 15mm.",
-      "especificaciones": [
-        {
-          "label": "Curvatura",
-          "val": "D"
-        },
-        {
-          "label": "Grosor",
-          "val": "0.07 mm"
-        },
-        {
-          "label": "Longitudes",
-          "val": "7mm a 15mm (16 líneas mixtas)"
-        },
-        {
-          "label": "Material",
-          "val": "Fibra de PBT de alta calidad coreana"
-        },
-        {
-          "label": "Color",
-          "val": "Negro azabache mate sin reflejos azules"
-        }
-      ],
-      "_archivo": "content/productos/lashing/LASH-002-blister-nagaraku-mix.md"
+      "destacado": false
     },
     {
-      "id": "LASH-003",
-      "nombre": "Pinza Curva Tornasol de Alta Precisión para Volumen Ruso",
+      "id": "LASHING-03",
+      "nombre": "Removedor en Gel para Extensiones de Pestañas",
       "categoria": "lashing",
-      "marca": "D-Beauty Pro",
-      "precio_menudeo": 240,
-      "precio_mayoreo_sugerido": 190,
-      "piezas_minimo_mayoreo": 3,
+      "precio_mercado": "$200.00 MXN – $480.00 MXN (envase de 15 ml)",
+      "especificaciones_tecnicas": "Textura gel de alta viscosidad, presentación de 15 ml; uso exclusivo con ojos cerrados y parches protectores; requiere enjuague/limpieza posterior.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 25 y 45 retiros o remociones parciales por envase de 15 ml.",
+      "duracion_efecto": "Aproximación de uso profesional: acción de disolución en 5 a 12 minutos durante el procedimiento; el retiro del set es inmediato.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Removedor en Gel para Extensiones de Pestañas",
+      "descripcion": "Producto en textura gel formulado para disolver el adhesivo de extensiones de forma controlada y facilitar el retiro seguro sin escurrir hacia el lagrimal.",
+      "especificaciones": [],
+      "_archivo": "content/productos/lashing/lashing-03-removedor-en-gel-para-extensiones-de-pestanas.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Pinza ergonómica calibrada a mano con cierre milimétrico hermético en la punta (\"sweet spot\" amplio). Diseñada para formar abanicos de volumen ruso y megavolumen con el mínimo esfuerzo de muñeca.",
-      "especificaciones": [
-        {
-          "label": "Material",
-          "val": "Acero inoxidable quirúrgico templado"
-        },
-        {
-          "label": "Acabado",
-          "val": "Tornasol arcoíris electrochapado"
-        },
-        {
-          "label": "Largo",
-          "val": "12 cm"
-        },
-        {
-          "label": "Alineación",
-          "val": "Cierre 100% plano sin fugas de fibra"
-        }
-      ],
-      "_archivo": "content/productos/lashing/LASH-003-pinza-volumen-tornasol.md"
+      "destacado": false
     },
     {
-      "id": "LASH-004",
-      "nombre": "Super Bonder Sellador Instantáneo de Adhesivo 15ml",
+      "id": "LASHING-04",
+      "nombre": "Kit de Lifting de Pestañas Profesional",
       "categoria": "lashing",
-      "marca": "D-Beauty Pro",
-      "precio_menudeo": 290,
-      "precio_mayoreo_sugerido": 230,
-      "piezas_minimo_mayoreo": 3,
-      "estatus": "agotado",
-      "imagen_url": "https://images.unsplash.com/photo-1608248597359-0091ff73a906?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Solución aceleradora de polimerización que sella instantáneamente los vapores del cianoacrilato sin curado por choque. Permite que la clienta moje sus pestañas el mismo día sin riesgo de irritación ni pérdida prematura.",
-      "especificaciones": [
-        {
-          "label": "Contenido",
-          "val": "15 ml con cuentagotas de precisión"
-        },
-        {
-          "label": "Tiempo de curado",
-          "val": "3 minutos tras la aplicación"
-        },
-        {
-          "label": "Beneficio extra",
-          "val": "Aumenta la flexibilidad y vida útil del adhesivo hasta un 30%"
-        }
-      ],
-      "_archivo": "content/productos/lashing/LASH-004-super-bonder-15ml.md"
+      "precio_mercado": "$450.00 MXN – $3,450.00 MXN (desde kits básicos hasta sistemas profesionales completos)",
+      "especificaciones_tecnicas": "Lociones/pasos de lifting, fijación y nutrición, más parches/shields de silicona en tallas variadas; uso tópico profesional con tiempos de exposición controlados.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 10 y 25 servicios por kit, dependiendo del formato de los envases o sobres incluidos.",
+      "duracion_efecto": "Aproximación de uso profesional: de 6 a 8 semanas conforme crece y se renueva la pestaña natural.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Kit de Lifting de Pestañas Profesional",
+      "descripcion": "Conjunto de productos y moldes de silicona para elevar y curvar las pestañas naturales desde la raíz, abriendo la mirada sin necesidad de extensiones.",
+      "especificaciones": [],
+      "_archivo": "content/productos/lashing/lashing-04-kit-de-lifting-de-pestanas-profesional.md",
+      "estatus": "disponible",
+      "destacado": false
     },
     {
-      "id": "MOB-001",
-      "nombre": "Camilla Plegable Portátil Ergonómica Rosa Pastel para Spa y Pestañas",
+      "id": "MOBILIARIO-01",
+      "nombre": "Sillón / Camilla Reclinable para Facial, Pestañas y Spa",
       "categoria": "mobiliario",
-      "marca": "D-Beauty Lux",
-      "precio_menudeo": 2850,
-      "precio_mayoreo_sugerido": 2390,
-      "piezas_minimo_mayoreo": 1,
+      "precio_mercado": "$3,400.00 MXN – $11,000.00 MXN (modelos reclinables manuales o hidráulicos para estética y spa)",
+      "especificaciones_tecnicas": "Estructura metálica o reforzada con tapizado vinílico/sintético fácil de limpiar, respaldo y reposapiés ajustables; verificar capacidad de carga y dimensiones del modelo seleccionado.",
+      "rendimiento_uso": "Aproximación de uso profesional: uso diario intensivo en cabina durante varios años con limpieza desinfectante no abrasiva y revisión periódica de tornillería/mecanismos.",
+      "duracion_efecto": "Aproximación de uso profesional: equipamiento de uso permanente en cabina (no aplica duración de efecto cosmético).",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Sillón / Camilla Reclinable para Facial, Pestañas y Spa",
+      "descripcion": "Mobiliario ergonómico reclinable diseñado para brindar postura cómoda a la clienta y acceso ergonómico al profesional durante faciales, aplicaciones de pestañas o tratamientos corporales.",
+      "especificaciones": [],
+      "_archivo": "content/productos/mobiliario/mobiliario-01-sillon-camilla-reclinable-para-facial-pestanas-y-s.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Camilla profesional portátil diseñada para máxima comodidad en sesiones prolongadas de pestañas, cejas, masajes y micropigmentación. Estructura de aleación ligera reforzada con tapicería rosa pastel resistente a líquidos y aceites.",
-      "especificaciones": [
-        {
-          "label": "Dimensiones abierta",
-          "val": "186 cm x 70 cm x (altura ajustable de 62 a 86 cm)"
-        },
-        {
-          "label": "Capacidad de carga",
-          "val": "Soporta hasta 220 kg de peso dinámico"
-        },
-        {
-          "label": "Acolchado",
-          "val": "Espuma viscoelástica de alta densidad de 6 cm de espesor"
-        },
-        {
-          "label": "Accesorios incluidos",
-          "val": "Cabezal ergonómico articulado, descansabrazos laterales y maletín de transporte con correa"
-        }
-      ],
-      "_archivo": "content/productos/mobiliario/MOB-001-camilla-plegable-rosa.md"
+      "destacado": false
     },
     {
-      "id": "MOB-002",
-      "nombre": "Lámpara Media Luna (Half Moon) LED Bicolor con Soporte para Celular",
+      "id": "MOBILIARIO-02",
+      "nombre": "Lámpara Lupa LED 5X con Pedestal para Estética",
       "categoria": "mobiliario",
-      "marca": "GlowBeam",
-      "precio_menudeo": 2100,
-      "precio_mayoreo_sugerido": 1750,
-      "piezas_minimo_mayoreo": 2,
+      "precio_mercado": "$980.00 MXN – $2,860.00 MXN (lámparas de aumento LED con brazo articulado y base rodante o de mesa)",
+      "especificaciones_tecnicas": "Lente de aumento de 5 dioptrías/5X con cubierta protectora, iluminación LED de bajo calentamiento, brazo articulado y alimentación eléctrica estándar (110V–120V según modelo).",
+      "rendimiento_uso": "Aproximación de uso profesional: vida útil estimada de luminaria LED de miles de horas de operación continua en cabina.",
+      "duracion_efecto": "Aproximación de uso profesional: herramienta de apoyo óptico durante cada sesión (no aplica duración de efecto cosmético).",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Lámpara Lupa LED 5X con Pedestal para Estética",
+      "descripcion": "Equipo de iluminación fría y aumento óptico para inspección detallada de la piel, extracción facial, diseño de cejas o aplicación de pestañas.",
+      "especificaciones": [],
+      "_archivo": "content/productos/mobiliario/mobiliario-02-lampara-lupa-led-5x-con-pedestal-para-estetica.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "La lámpara definitiva para aplicadoras de pestañas, micropigmentadoras y esteticistas. Su arco semicircular de 180° elimina sombras faciales por completo, brindando iluminación uniforme sin cansar la vista ni generar calor excesivo.",
-      "especificaciones": [
-        {
-          "label": "Forma",
-          "val": "Arco Media Luna de 28 pulgadas"
-        },
-        {
-          "label": "Temperatura de color",
-          "val": "3,200K (cálida) a 5,600K (fría) regulable al 100%"
-        },
-        {
-          "label": "Brillo",
-          "val": "0% a 100% sin parpadeo (flicker-free para fotos y videos de TikTok/Instagram)"
-        },
-        {
-          "label": "Base",
-          "val": "Base plana ultradelgada y estable que entra fácilmente bajo cualquier camilla"
-        },
-        {
-          "label": "Extras",
-          "val": "Brazo para sostener smartphone incluido"
-        }
-      ],
-      "_archivo": "content/productos/mobiliario/MOB-002-lampara-media-luna-half-moon.md"
+      "destacado": false
     },
     {
-      "id": "MOB-003",
-      "nombre": "Carrito Auxiliar de Servicio 3 Niveles con Ruedas de Silicona",
+      "id": "MOBILIARIO-03",
+      "nombre": "Vaporizador Facial con Ozono para Cabina y Spa",
       "categoria": "mobiliario",
-      "marca": "D-Beauty Lux",
-      "precio_menudeo": 980,
-      "precio_mayoreo_sugerido": 790,
-      "piezas_minimo_mayoreo": 2,
+      "precio_mercado": "$1,350.00 MXN – $2,800.00 MXN (equipos de mesa o pedestal para estética facial)",
+      "especificaciones_tecnicas": "Depósito para agua destilada, boquilla orientable, función térmica y lámpara/generador de ozono activable; uso exclusivo con agua destilada o desmineralizada para evitar sarro.",
+      "rendimiento_uso": "Aproximación de uso profesional: uso diario en cabina durante varios años realizando purga y limpieza de sarro periódica.",
+      "duracion_efecto": "Aproximación de uso profesional: sesión de vapor de 8 a 15 minutos por facial; la preparación cutánea facilita el servicio del día.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Vaporizador Facial con Ozono para Cabina y Spa",
+      "descripcion": "Aparato generador de vapor térmico con función de ozono orientado a ablandar la capa córnea, favorecer la apertura del poro y preparar la piel antes de limpiezas o mascarillas.",
+      "especificaciones": [],
+      "_archivo": "content/productos/mobiliario/mobiliario-03-vaporizador-facial-con-ozono-para-cabina-y-spa.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Carrito organizador metálico resistente para cabina o salón. Bandejas profundas de polipropileno con orificios de ventilación y ruedas de silicona de 360° para desplazamiento ultrasilencioso sin rayar pisos.",
-      "especificaciones": [
-        {
-          "label": "Material",
-          "val": "Estructura de acero al carbono con bandejas anticorrosión"
-        },
-        {
-          "label": "Dimensiones",
-          "val": "86 cm alto x 42 cm ancho x 35 cm profundidad"
-        },
-        {
-          "label": "Ruedas",
-          "val": "4 ruedas giratorias de silicona (2 con freno de bloqueo)"
-        },
-        {
-          "label": "Colores disponibles",
-          "val": "Rosa nude, Blanco brillante y Negro mate"
-        }
-      ],
-      "_archivo": "content/productos/mobiliario/MOB-003-carrito-auxiliar-3-niveles.md"
+      "destacado": false
     },
     {
-      "id": "SKIN-001",
-      "nombre": "Espátula Ultrasónica de Limpieza Profunda y Peeling Facial",
+      "id": "SKINCARE-01",
+      "nombre": "Gel / Espuma Limpiadora Facial Profesional para Cabina",
       "categoria": "skincare",
-      "marca": "D-Beauty Tech",
-      "precio_menudeo": 620,
-      "precio_mayoreo_sugerido": 490,
-      "piezas_minimo_mayoreo": 2,
+      "precio_mercado": "$250.00 MXN – $910.00 MXN (presentaciones profesionales de 150 ml a 480 ml)",
+      "especificaciones_tecnicas": "Presentación de 150 ml a 480 ml; fórmula en gel o espuma con tensoactivos suaves y extractos calmantes/hidratantes según variante; enjuague con agua o esponjas húmedas.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 60 y 150 limpiezas faciales por envase, según formato y cantidad dosificada por sesión.",
+      "duracion_efecto": "Aproximación de uso profesional: limpieza y frescura inmediata tras la aplicación; se recomienda uso diario (mañana y noche) para mantener el equilibrio cutáneo.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Gel / Espuma Limpiadora Facial Profesional para Cabina",
+      "descripcion": "Limpiador facial formulado para retirar impurezas, exceso de sebo y residuos superficiales respetando la barrera cutánea en protocolos de cabina o rutina diaria.",
+      "especificaciones": [],
+      "_archivo": "content/productos/skincare/skincare-01-gel-espuma-limpiadora-facial-profesional-para-cabi.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Dispositivo de aparatología portátil que genera vibraciones de alta frecuencia (24,000 Hz) para extraer puntos negros, exceso de sebo y células muertas sin maltratar ni enrojecer la dermis.",
-      "especificaciones": [
-        {
-          "label": "Frecuencia de vibración",
-          "val": "24 kHz"
-        },
-        {
-          "label": "Modos de trabajo",
-          "val": "Limpieza profunda (Peeling), Infusión de activos (Ion+) y Levantamiento reafirmante (Lifting EMS)"
-        },
-        {
-          "label": "Batería",
-          "val": "Carga USB de larga duración"
-        },
-        {
-          "label": "Cabezal",
-          "val": "Acero inoxidable de grado médico 100% esterilizable"
-        }
-      ],
-      "_archivo": "content/productos/skincare/SKIN-001-espatula-ultrasonica.md"
+      "destacado": false
     },
     {
-      "id": "SKIN-002",
-      "nombre": "Suero Facial Ácido Hialurónico 2% Puro + B5 Grado Cabina 100ml",
+      "id": "SKINCARE-02",
+      "nombre": "Suero Facial con Ácido Hialurónico Profesional",
       "categoria": "skincare",
-      "marca": "DermaLab Pro",
-      "precio_menudeo": 340,
-      "precio_mayoreo_sugerido": 270,
-      "piezas_minimo_mayoreo": 3,
+      "precio_mercado": "$210.00 MXN – $550.00 MXN (frascos de 30 ml a 100 ml)",
+      "especificaciones_tecnicas": "Solución acuosa/gel ligero con ácido hialurónico y agentes humectantes; envase gotero o dosificador de 30 ml a 100 ml; aplicar sobre piel limpia y ligeramente húmeda antes de crema o protector solar.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 40 y 120 aplicaciones (3 a 5 gotas por rostro/cuello según tamaño del frasco).",
+      "duracion_efecto": "Aproximación de uso profesional: hidratación inmediata con sensación de 12 a 24 horas; el beneficio acumulativo depende de la constancia diaria.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Suero Facial con Ácido Hialurónico Profesional",
+      "descripcion": "Concentrado hidratante de rápida absorción diseñado para aportar humectación superficial y profunda, mejorando la elasticidad y apariencia jugosa de la piel.",
+      "especificaciones": [],
+      "_archivo": "content/productos/skincare/skincare-02-suero-facial-con-acido-hialuronico-profesional.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Serum concentrado de hidratación multicapa para cabina facial. Combina ácido hialurónico de alto, medio y bajo peso molecular con provitamina B5 para rellenar líneas finas y calmar la piel tras procedimientos estéticos.",
-      "especificaciones": [
-        {
-          "label": "Presentación",
-          "val": "Frasco con gotero dosificador de 100 ml"
-        },
-        {
-          "label": "Ingredientes clave",
-          "val": "Ácido Hialurónico 2%, D-Pantenol (Vitamina B5), Extracto de Manzanilla"
-        },
-        {
-          "label": "Tipo de piel",
-          "val": "Apto para todo tipo de piel, incluso sensibles o con rosácea"
-        }
-      ],
-      "_archivo": "content/productos/skincare/SKIN-002-suero-acido-hialuronico-100ml.md"
+      "destacado": false
     },
     {
-      "id": "SKIN-003",
-      "nombre": "Mascarilla Hidroplástica Calmante de Pétalos de Rosa & Colágeno 500g",
+      "id": "SKINCARE-03",
+      "nombre": "Mascarilla Hidroplástica Facial Profesional (Cabina Spa)",
       "categoria": "skincare",
-      "marca": "DermaLab Pro",
-      "precio_menudeo": 280,
-      "precio_mayoreo_sugerido": 220,
-      "piezas_minimo_mayoreo": 3,
+      "precio_mercado": "$680.00 MXN – $1,150.00 MXN (presentación profesional de cabina de aprox. 380 g o multipack)",
+      "especificaciones_tecnicas": "Presentación de cabina (aprox. 380 g) con activos hidratantes o antioxidantes según versión; se mezcla al momento con agua o loción activadora y se retira en una sola pieza.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 12 y 20 aplicaciones faciales por envase de ~380 g (aprox. 20–30 g por rostro).",
+      "duracion_efecto": "Aproximación de uso profesional: efecto calmante, descongestivo e hidratante visible al retirar, con duración de 24 a 72 horas según tipo de piel.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Mascarilla Hidroplástica Facial Profesional (Cabina Spa)",
+      "descripcion": "Mascarilla oclusiva en polvo o gel que forma una película flexible al fraguar para potenciar la penetración de activos, calmar y refrescar la piel al final del tratamiento facial.",
+      "especificaciones": [],
+      "_archivo": "content/productos/skincare/skincare-03-mascarilla-hidroplastica-facial-profesional-cabina.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1567928805192-d35d641494b8?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Mascarilla en polvo peel-off de alginato marino con pétalos de rosa deshidratados. Calma instantáneamente, desinflama y deja un efecto glow tensor en tratamientos faciales de spa y cabina.",
-      "especificaciones": [
-        {
-          "label": "Contenido neto",
-          "val": "500 gramos (rinde de 18 a 22 mascarillas faciales completas)"
-        },
-        {
-          "label": "Modo de preparación",
-          "val": "Mezclar 25g de polvo con 50ml de agua purificada o tónico de rosas hasta formar una pasta homogénea"
-        },
-        {
-          "label": "Tiempo de fraguado",
-          "val": "15 a 20 minutos"
-        },
-        {
-          "label": "Retiro",
-          "val": "Desprendimiento en una sola pieza (Peel-off)"
-        }
-      ],
-      "_archivo": "content/productos/skincare/SKIN-003-mascarilla-hidroplastica-rosas-500g.md"
+      "destacado": false
     },
     {
-      "id": "UNA-001",
-      "nombre": "Monómero Bajo Olor Organic Nails 8oz (240ml)",
+      "id": "UNAS-01",
+      "nombre": "Esmalte Semipermanente / Gel Polish Profesional (15 ml)",
       "categoria": "unas",
-      "marca": "Organic Nails",
-      "precio_menudeo": 390,
-      "precio_mayoreo_sugerido": 325,
-      "piezas_minimo_mayoreo": 2,
+      "precio_mercado": "$120.00 MXN – $300.00 MXN (botella individual de 15 ml)",
+      "especificaciones_tecnicas": "Envase de 15 ml; curado en lámpara UV/LED (tiempos típicos de 30 a 60 segundos por capa según lámpara y pigmentación); requiere base y top coat.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 25 y 45 aplicaciones completas de manos por frasco de 15 ml.",
+      "duracion_efecto": "Aproximación de uso profesional: de 2 a 3 semanas sin descamación ni pérdida notable de brillo con preparación adecuada.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Esmalte Semipermanente / Gel Polish Profesional (15 ml)",
+      "descripcion": "Esmalte fotopolimerizable de alta pigmentación y brillo para manicura en gel, diseñado para curarse en lámpara UV/LED con buena nivelación sobre uña natural o encapsulada.",
+      "especificaciones": [],
+      "_archivo": "content/productos/unas/unas-01-esmalte-semipermanente-gel-polish-profesional-15-m.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Líquido monómero con estabilizadores de color que evitan el amarillamiento de las uñas acrílicas. Fórmula especial de bajo olor ideal para salones cerrados o cabinas con ventilación estándar.",
-      "especificaciones": [
-        {
-          "label": "Presentación",
-          "val": "Botella de 8 oz (240 ml)"
-        },
-        {
-          "label": "Tiempo de fraguado",
-          "val": "Medio (ideal para moldear sin prisa)"
-        },
-        {
-          "label": "Fórmula",
-          "val": "No amarillea, máxima adherencia sin levantamientos prematuros"
-        }
-      ],
-      "_archivo": "content/productos/unas/UNA-001-monomero-organic-nails.md"
+      "destacado": false
     },
     {
-      "id": "UNA-002",
-      "nombre": "Polvo Acrílico Cover Peach Mia Secret 2oz",
+      "id": "UNAS-02",
+      "nombre": "Monómero Líquido Profesional para Uñas Acrílicas",
       "categoria": "unas",
-      "marca": "Mia Secret",
-      "precio_menudeo": 210,
-      "precio_mayoreo_sugerido": 170,
-      "piezas_minimo_mayoreo": 4,
+      "precio_mercado": "$120.00 MXN – $650.00 MXN (presentaciones de 120 ml a 480 ml / 4 oz a 16 oz)",
+      "especificaciones_tecnicas": "Líquido acrílico profesional (consultar si es fórmula estándar o bajo aroma según variante); presentaciones de 120 ml, 240 ml o 480 ml; trabajar en área ventilada y cerrar bien el envase.",
+      "rendimiento_uso": "Aproximación de uso profesional: entre 15 y 30 sets completos por cada 120 ml–240 ml, según largo de uña y técnica de aplicación.",
+      "duracion_efecto": "Aproximación de uso profesional: de 3 a 4 semanas hasta el servicio de retoque o crecimiento de la uña natural.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Monómero Líquido Profesional para Uñas Acrílicas",
+      "descripcion": "Líquido acrílico formulado para polimerizar con polvo acrílico permitiendo esculpir, dar estructura y extender uñas con adherencia firme.",
+      "especificaciones": [],
+      "_archivo": "content/productos/unas/unas-02-monomero-liquido-profesional-para-unas-acrilicas.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Polvo acrílico de alta consistencia y autonivelación para extensiones de uñas y técnica de reversa. Tono durazno nude universal que disimula imperfecciones y alarga visualmente la almendra de la uña natural.",
-      "especificaciones": [
-        {
-          "label": "Contenido",
-          "val": "2 oz (59 g)"
-        },
-        {
-          "label": "Tono",
-          "val": "Cover Peach (nude cálido natural)"
-        },
-        {
-          "label": "Textura",
-          "val": "Micro pulverizado ultrafino sin grumos"
-        }
-      ],
-      "_archivo": "content/productos/unas/UNA-002-acrilico-cover-peach.md"
+      "destacado": false
     },
     {
-      "id": "UNA-003",
-      "nombre": "Lámpara UV/LED Sun X5 Plus 54W con Sensor Inteligente",
+      "id": "UNAS-03",
+      "nombre": "Lámpara UV / LED Profesional para Curado de Uñas",
       "categoria": "unas",
-      "marca": "SunUV",
-      "precio_menudeo": 480,
-      "precio_mayoreo_sugerido": 390,
-      "piezas_minimo_mayoreo": 2,
+      "precio_mercado": "$420.00 MXN – $1,600.00 MXN (lámparas de mesa de alta potencia con sensor y temporizadores)",
+      "especificaciones_tecnicas": "Potencia habitual de 48W a 150W según modelo, múltiples perlas LED UV/LED, sensor infrarrojo de movimiento, temporizadores programables y base removible para manicura/pedicura.",
+      "rendimiento_uso": "Aproximación de uso profesional: uso diario en mesa de manicura durante meses o años; evitar golpes en los diodos y mantener limpia la bandeja interna.",
+      "duracion_efecto": "Aproximación de uso profesional: curado de segundos por capa para un set que permanece en la uña durante 2 a 3 semanas.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Lámpara UV / LED Profesional para Curado de Uñas",
+      "descripcion": "Equipo de curado con diodos de doble longitud de onda para polimerizar geles semipermanentes, bases, tops y geles de construcción de forma uniforme.",
+      "especificaciones": [],
+      "_archivo": "content/productos/unas/unas-03-lampara-uv-led-profesional-para-curado-de-unas.md",
       "estatus": "disponible",
-      "imagen_url": "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&auto=format&fit=crop&q=80",
-      "destacado": true,
-      "descripcion": "Lámpara profesional para curado rápido y uniforme de gel semipermanente, polygel, rubber base y geles de construcción. Cuenta con 36 diodos estratégicamente distribuidos sin puntos ciegos.",
-      "especificaciones": [
-        {
-          "label": "Potencia",
-          "val": "54 Watts (doble fuente de luz 365+405nm)"
-        },
-        {
-          "label": "Temporizadores",
-          "val": "10s, 30s, 60s y modo 99s bajo calor (Low Heat)"
-        },
-        {
-          "label": "Base",
-          "val": "Removible magnética para servicios de pedicura"
-        },
-        {
-          "label": "Pantalla",
-          "val": "Display digital LCD"
-        }
-      ],
-      "_archivo": "content/productos/unas/UNA-003-lampara-sun-x5-plus.md"
+      "destacado": false
     },
     {
-      "id": "UNA-004",
-      "nombre": "Drill Pulidor Profesional para Uñas 35,000 RPM Recargable",
+      "id": "UNAS-04",
+      "nombre": "Torno / Pulidor Eléctrico Profesional para Uñas (Drill)",
       "categoria": "unas",
-      "marca": "D-Beauty Pro",
-      "precio_menudeo": 1150,
-      "precio_mayoreo_sugerido": 950,
-      "piezas_minimo_mayoreo": 2,
-      "estatus": "agotado",
-      "imagen_url": "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=600&auto=format&fit=crop&q=80",
-      "destacado": false,
-      "descripcion": "Torno esmeril recargable portátil de alta velocidad y cero vibración en la pieza de mano. Ideal para retiro seguro de gel, acrílico y manicura rusa en seco.",
-      "especificaciones": [
-        {
-          "label": "Velocidad máxima",
-          "val": "35,000 RPM regulables con perilla de precisión"
-        },
-        {
-          "label": "Batería",
-          "val": "Recargable de litio (hasta 8 horas de uso continuo)"
-        },
-        {
-          "label": "Rotación",
-          "val": "Doble sentido de giro (Forward / Reverse)"
-        },
-        {
-          "label": "Motor",
-          "val": "Brushless silencioso con disipación de calor"
-        }
-      ],
-      "_archivo": "content/productos/unas/UNA-004-drill-pulidor-35000rpm.md"
+      "precio_mercado": "$890.00 MXN – $4,500.00 MXN (equipos de salón de 25,000 a 35,000 RPM)",
+      "especificaciones_tecnicas": "Velocidad ajustable hasta 30,000–35,000 RPM (según modelo), giro horario y antihorario (FWD/REV), pieza de mano ergonómica y compatibilidad con puntas/brocas estándar de 3/32\".",
+      "rendimiento_uso": "Aproximación de uso profesional: uso continuo en salón con limpieza de polvo tras cada clienta y evitando forzar la pieza de mano a máxima velocidad sin retirar residuos.",
+      "duracion_efecto": "Aproximación de uso profesional: preparación y retiro de producto en minutos por sesión; la duración del set aplicado es de 2 a 4 semanas.",
+      "imagen_placeholder": "[PENDIENTE - FOTO] Torno / Pulidor Eléctrico Profesional para Uñas (Drill)",
+      "descripcion": "Herramienta rotatoria eléctrica para preparación de cutícula, rebajado de acrílico/gel y pulido de superficie con control de velocidad y sentido de giro.",
+      "especificaciones": [],
+      "_archivo": "content/productos/unas/unas-04-torno-pulidor-electrico-profesional-para-unas-dril.md",
+      "estatus": "disponible",
+      "destacado": false
     }
   ]
 };

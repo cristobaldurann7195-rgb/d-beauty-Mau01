@@ -153,29 +153,16 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="searchInput" placeholder="Buscar por producto, marca o código SKU..." aria-label="Buscar productos">
+          <input type="text" id="searchInput" placeholder="Buscar por nombre, descripción o especificaciones..." aria-label="Buscar productos">
           <button id="clearSearchBtn" class="clear-btn" style="display:none;" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
         </div>
 
         <div class="toolbar-filters">
-          <!-- Filtro por Marca -->
-          <select id="brandSelect" class="filter-select" aria-label="Filtrar por marca">
-            <option value="all">Todas las marcas</option>
-          </select>
-
-          <!-- Filtro por Stock -->
-          <select id="stockSelect" class="filter-select" aria-label="Filtrar por disponibilidad de inventario">
-            <option value="all">Todo el inventario</option>
-            <option value="disponible">Solo en existencia</option>
-            <option value="agotado">Agotados (pedido bajo demanda)</option>
-          </select>
-
           <!-- Ordenamiento -->
           <select id="sortSelect" class="filter-select" aria-label="Ordenar productos">
-            <option value="destacados">Destacados de cabina</option>
-            <option value="precio-asc">Precio: menor a mayor</option>
-            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="orden-catalogo">Orden del catálogo</option>
             <option value="nombre-asc">Nombre alfabético A-Z</option>
+            <option value="nombre-desc">Nombre alfabético Z-A</option>
           </select>
         </div>
       </div>
@@ -230,12 +217,12 @@
           <a href="#productos" class="offer-link" data-jump-category="unas">Ver línea Uñas</a>
         </article>
         <article class="offer-card">
-          <h3>Cabello &amp; Cuidado Capilar</h3>
+          <h3>Cabello y Cuidado Capilar</h3>
           <p>Tratamientos de reestructuración, botox capilar, keratina, tintes, decolorantes, protectores térmicos, planchas, secadoras profesionales y tijeras.</p>
           <a href="#productos" class="offer-link" data-jump-category="cabello">Ver línea Cabello</a>
         </article>
         <article class="offer-card">
-          <h3>Mobiliario &amp; Aparatología</h3>
+          <h3>Mobiliario y Aparatología</h3>
           <p>Camillas ergonómicas para lashistas y spa, lámparas media luna (Half Moon), aros de luz, carritos auxiliares de servicio y bancos hidráulicos.</p>
           <a href="#productos" class="offer-link" data-jump-category="mobiliario">Ver línea Mobiliario</a>
         </article>

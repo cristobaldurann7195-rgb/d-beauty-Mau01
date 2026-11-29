@@ -20,7 +20,7 @@ def parse_frontmatter_value(val_str: str):
         val_str = re.sub(r'\s+#.*$', '', val_str).strip()
     
     if (val_str.startswith('"') and val_str.endswith('"')) or (val_str.startswith("'") and val_str.endswith("'")):
-        return val_str[1:-1]
+        return val_str[1:-1].replace('\\"', '"')
     if val_str.lower() == 'true':
         return True
     if val_str.lower() == 'false':
@@ -123,12 +123,12 @@ def generate_catalog():
                 print(f"Error procesando {md_file}: {e}", file=sys.stderr)
 
     categorias_nombres = {
-        "lashing": "Lashing (Pestañas)",
         "brows": "Brows (Cejas)",
-        "unas": "Uñas & Manicura",
-        "cabello": "Cabello & Cuidado Capilar",
-        "mobiliario": "Mobiliario & Aparatología",
-        "skincare": "Skincare Facial & Spa"
+        "cabello": "Cabello y Cuidado Capilar",
+        "lashing": "Lashing (Pestañas)",
+        "mobiliario": "Mobiliario y Aparatología",
+        "skincare": "Skincare Facial & Spa",
+        "unas": "Uñas & Manicura"
     }
     
     categorias_encontradas = sorted(list(set(p.get("categoria", "") for p in productos if p.get("categoria"))))
