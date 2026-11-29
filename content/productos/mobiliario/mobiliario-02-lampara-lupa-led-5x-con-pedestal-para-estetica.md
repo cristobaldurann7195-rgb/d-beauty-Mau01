@@ -6,6 +6,7 @@ precio_mercado: "$980.00 MXN – $2,860.00 MXN (lámparas de aumento LED con bra
 especificaciones_tecnicas: "Lente de aumento de 5 dioptrías/5X con cubierta protectora, iluminación LED de bajo calentamiento, brazo articulado y alimentación eléctrica estándar (110V–120V según modelo)."
 rendimiento_uso: "Aproximación de uso profesional: vida útil estimada de luminaria LED de miles de horas de operación continua en cabina."
 duracion_efecto: "Aproximación de uso profesional: herramienta de apoyo óptico durante cada sesión (no aplica duración de efecto cosmético)."
+imagen_url: "fotos/12.avif"
 imagen_placeholder: "[PENDIENTE - FOTO] Lámpara Lupa LED 5X con Pedestal para Estética"
 ---
 

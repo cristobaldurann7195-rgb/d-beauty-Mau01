@@ -264,3 +264,17 @@ Texto descriptivo del producto.
 - Todas las tarjetas de una misma fila mantienen altura equilibrada, texto sin desbordamientos, descripción truncada y pie fijo.
 - El modal de detalle muestra nombre, precio general del mercado (aprox.), descripción, especificaciones técnicas, rendimiento de uso y duración del efecto.
 - Las imágenes muestran el marcador `[PENDIENTE - FOTO]` y el nombre del producto.
+
+---
+
+### Spec 8: Conexión de Fotos Reales del Catálogo (`fotos/`)
+
+#### Qué cambia
+- Conectar secuencialmente las 20 imágenes de `fotos/` (`01.jpeg` a `20.jpg`) con los 20 productos en `content/productos/` mediante rutas relativas `imagen_url: "fotos/..."`, manteniendo intactos nombre, precio de mercado, descripción, especificaciones técnicas, rendimiento de uso y duración del efecto.
+- Recompilar `data/catalog.json` y `data/catalog.js` con `python build.py` para reflejar las 20 rutas de imagen reales en tarjetas, modal de detalle y cotizador.
+- Asegurar en `styles.css` (`display: block; object-fit: cover; object-position: center;` en `.card-img` y `.modal-img`) que las fotos se muestren centradas, limpias y sin deformarse ni desbordarse de su contenedor.
+
+#### Listo cuando
+- Cada uno de los 20 productos en display muestra su fotografía correspondiente de `fotos/` (`01` a `20`) en tarjeta y modal de detalle.
+- No se alteró ningún dato del catálogo ni se inventaron URLs externas.
+- Las imágenes cargan centradas y sin deformación dentro de tarjetas compactas y uniformes.
