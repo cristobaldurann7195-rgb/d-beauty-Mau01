@@ -1,9 +1,9 @@
 ---
 nombre_comercial: "D-BEAUTY"
 eslogan: "Lashes, brows & more"
-telefono_whatsapp: "5215512345678"
-telefono_whatsapp_formato: "+52 1 55 1234 5678"
-email_contacto: "contacto@dbeauty.mx"
+telefono_whatsapp: "5214423851110"
+telefono_whatsapp_formato: "+52 442 385 1110"
+email_contacto: "dbeauty@gmail.com"
 direccion_fisica: "Entregas locales rápidas & Envíos a todo México"
 horario_atencion: "Lunes a Sábado: 9:00 AM - 7:00 PM"
 politica_envio_local: "Entregas express en tu salón el mismo día en pedidos antes de las 2:00 PM."

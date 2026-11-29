@@ -53,6 +53,8 @@
     brandName: document.getElementById('brandName'),
     brandTagline: document.getElementById('brandTagline'),
     headerWaBtn: document.getElementById('headerWaBtn'),
+    heroWaBtn: document.getElementById('heroWaBtn'),
+    footerWaBtn: document.getElementById('footerWaBtn'),
     cartCountBadge: document.getElementById('cartCountBadge'),
     totalCountBadge: document.getElementById('totalCountBadge'),
     openCartBtn: document.getElementById('openCartBtn'),
@@ -165,14 +167,21 @@
       DOM.brandTagline.textContent = cfg.eslogan;
     }
 
-    const phone = cfg.telefono_whatsapp || '5215512345678';
+    const phone = cfg.telefono_whatsapp || '5214423851110';
     const waBaseUrl = `https://wa.me/${phone}`;
+    const waCatalogMsg = `${waBaseUrl}?text=${encodeURIComponent('Hola D-BEAUTY, quiero pedir productos de su catálogo.')}`;
 
     if (DOM.headerWaBtn) {
-      DOM.headerWaBtn.href = `${waBaseUrl}?text=${encodeURIComponent('Hola D-BEAUTY, me gustaría solicitar informes de su catálogo.')}`;
+      DOM.headerWaBtn.href = waCatalogMsg;
+    }
+    if (DOM.heroWaBtn) {
+      DOM.heroWaBtn.href = waCatalogMsg;
     }
     if (DOM.contactWaBtn) {
-      DOM.contactWaBtn.href = `${waBaseUrl}?text=${encodeURIComponent('Hola D-BEAUTY, me gustaría recibir atención directa y cotización.')}`;
+      DOM.contactWaBtn.href = waCatalogMsg;
+    }
+    if (DOM.footerWaBtn) {
+      DOM.footerWaBtn.href = waCatalogMsg;
     }
     if (DOM.contactPhoneText && cfg.telefono_whatsapp_formato) {
       DOM.contactPhoneText.textContent = `Teléfono: ${cfg.telefono_whatsapp_formato}`;
@@ -735,7 +744,7 @@
     }
 
     const cfg = state.config;
-    const phone = cfg.telefono_whatsapp || '5215512345678';
+    const phone = cfg.telefono_whatsapp || '5214423851110';
 
     const customerName = (DOM.cartCustomerName ? DOM.cartCustomerName.value : state.customerName) || 'Salón / Cliente';
     const customerLocation = (DOM.cartCustomerLocation ? DOM.cartCustomerLocation.value : state.customerLocation) || 'Por confirmar';
@@ -778,7 +787,7 @@
   }
 
   function inquireOutOfStockOnWhatsApp(prod) {
-    const phone = state.config.telefono_whatsapp || '5215512345678';
+    const phone = state.config.telefono_whatsapp || '5214423851110';
     const msg = [
       `🌸 *¡Hola D-BEAUTY!* Me interesa el siguiente producto que vi en su catálogo como agotado:`,
       `• *${prod.nombre}* (Ref: ${prod.id})`,

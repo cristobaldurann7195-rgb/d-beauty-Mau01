@@ -155,3 +155,19 @@ Texto descriptivo del producto.
 - Etiquetas semánticas: `header`, `nav`, `main`, `section` y `footer`.
 - El menú o los enlaces internos llevan a cada sección.
 - El contenido sale de su inventario de productos o su lista de servicios y de su archivo de contexto, no es relleno.
+
+---
+
+### Spec 2: Llamado a la acción (8%)
+
+#### Qué cambia
+- Agregar un botón de llamado a la acción (CTA) principal en el Hero de `index.html` (visible sin hacer scroll tanto en laptop como en celular, manteniendo su texto visible en móvil).
+- Usar un texto de acción explícito que indique qué ocurre al pulsarlo (por ejemplo, **"Pedir por WhatsApp"** o **"Cotizar por WhatsApp"**).
+- Conectar el CTA principal (y su repetición al final de la página) con el enlace real de WhatsApp configurado en `content/configuracion/general.md` (o marcar `[PENDIENTE]` si el dato real aún no está definido).
+- Repetir el mismo botón CTA principal al final de la página (sección de cierre / `#contacto` o `<footer>`) con texto y acción consistentes.
+
+#### Listo cuando
+- Un botón principal visible sin hacer scroll, en laptop y en celular.
+- El texto del botón dice qué pasa al pulsarlo (por ejemplo, "Pedir por WhatsApp" en una tienda o "Agendar una cita" en un servicio), no "Haz clic aquí".
+- Funciona: abre WhatsApp, llamada o correo reales, o el dato dice `[PENDIENTE]`.
+- Se repite al final de la página.
