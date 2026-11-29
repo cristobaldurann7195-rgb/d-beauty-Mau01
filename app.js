@@ -346,7 +346,7 @@
 
       card.innerHTML = `
         <div class="card-img-wrapper" data-action="view-detail" role="button" tabindex="0" aria-label="Ver detalles de ${escapeHtml(prod.nombre)}">
-          <img src="${imgSrc}" alt="${escapeHtml(prod.nombre)}" class="card-img" loading="lazy" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+          <img src="${imgSrc}" alt="${escapeHtml(prod.nombre)}" class="card-img" width="400" height="328" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
           
           <div class="card-badges">
             ${prod.destacado ? `<span class="badge-featured">${ICONS.star} Destacado</span>` : '<span></span>'}
@@ -457,7 +457,7 @@
     DOM.modalProductDetails.innerHTML = `
       <div class="modal-grid">
         <div class="modal-img-wrap">
-          <img src="${imgSrc}" alt="${escapeHtml(prod.nombre)}" class="modal-img" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+          <img src="${imgSrc}" alt="${escapeHtml(prod.nombre)}" class="modal-img" width="440" height="440" decoding="async" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
         </div>
 
         <div class="modal-info">
@@ -674,7 +674,7 @@
       const div = document.createElement('div');
       div.className = 'cart-item';
       div.innerHTML = `
-        <img src="${escapeHtml(item.imagen_url || PLACEHOLDER_IMG)}" class="cart-item-img" alt="${escapeHtml(item.nombre)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+        <img src="${escapeHtml(item.imagen_url || PLACEHOLDER_IMG)}" class="cart-item-img" alt="${escapeHtml(item.nombre)}" width="68" height="68" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
         <div class="cart-item-details">
           <h3 class="cart-item-title" title="${escapeHtml(item.nombre)}">${escapeHtml(item.nombre)}</h3>
           <div class="cart-item-price tabular-nums">$${formatPrice(unitPrice)} c/u</div>

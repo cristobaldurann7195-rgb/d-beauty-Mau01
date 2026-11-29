@@ -224,3 +224,20 @@ Texto descriptivo del producto.
 - Todas las imágenes con `alt` que describe lo que muestran.
 - Etiquetas Open Graph: título, descripción e imagen.
 - `sitemap.xml` y `robots.txt`, que abren en su dirección.
+
+---
+
+### Spec 6: Rendimiento y accesibilidad (8%)
+
+#### Qué cambia
+- Mover `<script src="data/catalog.js" defer></script>` del `<head>` al final de `<body>` junto a `<script src="app.js" defer></script>` en `index.html` para eliminar bloqueo de renderizado inicial en móvil.
+- Cargar Google Fonts en `index.html` de forma no bloqueante (`rel="preload" as="style"` con respaldo `<noscript>`).
+- Agregar dimensiones explícitas y `decoding="async"` en imágenes (`width="50" height="50"` en `assets/logo.jpg`, `width="400" height="328"` + `loading="lazy"` en tarjetas, `width="440" height="440"` en modal y `width="68" height="68"` + `loading="lazy"` en carrito en `app.js`) para evitar saltos de diseño (CLS) y ajustarlas al tamaño en que se muestran.
+- Agregar enlace de salto `.skip-link` (*Saltar al contenido principal*) en `index.html` y `styles.css` apuntando a `<main id="contenido-principal">`, manteniendo contraste WCAG AA, foco visible y atributos ARIA.
+- Mantener el proyecto libre de librerías o scripts sin uso (únicamente HTML5, CSS3, Vanilla JS y datos locales en `data/catalog.js`).
+
+#### Listo cuando
+- Rendimiento de 90 o más en celular
+- Accesibilidad de 90 o más
+- Imágenes ligeras y del tamaño en que se muestran
+- Sin librerías ni scripts que no usan
