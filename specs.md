@@ -205,3 +205,22 @@ Texto descriptivo del producto.
 - Columnas e imágenes se adaptan, sin cortes.
 - Botones y enlaces fáciles de pulsar con el dedo.
 - Se ve bien en una ventana de tableta (unos 768 px de ancho).
+
+---
+
+### Spec 5: SEO técnico básico (15%)
+
+#### Qué cambia
+- Actualizar `<title>` en `index.html` para incluir negocio, qué ofrece y ciudad en ~60 caracteres.
+- Ajustar `<meta name="description">` en `index.html` a ~150 caracteres con llamado atractivo a entrar.
+- Mantener `<html lang="es">` y verificar `alt` descriptivos en todas las imágenes (`index.html` y `app.js`).
+- Agregar etiquetas Open Graph (`og:title`, `og:description`, `og:image`, `og:type`) en `<head>` de `index.html`.
+- Crear `sitemap.xml` y `robots.txt` en la raíz del proyecto para que respondan en su ruta correspondiente.
+
+#### Listo cuando
+- `title` único y descriptivo: negocio, qué ofrece y ciudad, en unos 60 caracteres.
+- `meta description` de unos 150 caracteres que invita a entrar.
+- `html lang="es"`.
+- Todas las imágenes con `alt` que describe lo que muestran.
+- Etiquetas Open Graph: título, descripción e imagen.
+- `sitemap.xml` y `robots.txt`, que abren en su dirección.
