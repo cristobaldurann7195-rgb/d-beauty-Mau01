@@ -93,7 +93,15 @@
     footerPolicyLocal: document.getElementById('footerPolicyLocal'),
     footerPolicyNational: document.getElementById('footerPolicyNational'),
     footerHours: document.getElementById('footerHours'),
-    footerLocation: document.getElementById('footerLocation')
+    footerLocation: document.getElementById('footerLocation'),
+
+    contactWaBtn: document.getElementById('contactWaBtn'),
+    contactPhoneText: document.getElementById('contactPhoneText'),
+    contactHoursText: document.getElementById('contactHoursText'),
+    contactLocationText: document.getElementById('contactLocationText'),
+    contactLocalPolicy: document.getElementById('contactLocalPolicy'),
+    contactNationalPolicy: document.getElementById('contactNationalPolicy'),
+    contactEmailLink: document.getElementById('contactEmailLink')
   };
 
   // ==========================================
@@ -162,6 +170,28 @@
 
     if (DOM.headerWaBtn) {
       DOM.headerWaBtn.href = `${waBaseUrl}?text=${encodeURIComponent('Hola D-BEAUTY, me gustaría solicitar informes de su catálogo.')}`;
+    }
+    if (DOM.contactWaBtn) {
+      DOM.contactWaBtn.href = `${waBaseUrl}?text=${encodeURIComponent('Hola D-BEAUTY, me gustaría recibir atención directa y cotización.')}`;
+    }
+    if (DOM.contactPhoneText && cfg.telefono_whatsapp_formato) {
+      DOM.contactPhoneText.textContent = `Teléfono: ${cfg.telefono_whatsapp_formato}`;
+    }
+    if (DOM.contactHoursText && cfg.horario_atencion) {
+      DOM.contactHoursText.textContent = `Horario: ${cfg.horario_atencion}`;
+    }
+    if (DOM.contactLocationText && cfg.direccion_fisica) {
+      DOM.contactLocationText.textContent = `Cobertura: ${cfg.direccion_fisica}`;
+    }
+    if (DOM.contactLocalPolicy && cfg.politica_envio_local) {
+      DOM.contactLocalPolicy.textContent = `Local: ${cfg.politica_envio_local}`;
+    }
+    if (DOM.contactNationalPolicy && cfg.politica_envio_nacional) {
+      DOM.contactNationalPolicy.textContent = `Nacional: ${cfg.politica_envio_nacional}`;
+    }
+    if (DOM.contactEmailLink && cfg.email_contacto) {
+      DOM.contactEmailLink.href = `mailto:${cfg.email_contacto}`;
+      DOM.contactEmailLink.textContent = cfg.email_contacto;
     }
 
     if (DOM.footerPolicyLocal && cfg.politica_envio_local) {
@@ -637,7 +667,7 @@
       div.innerHTML = `
         <img src="${escapeHtml(item.imagen_url || PLACEHOLDER_IMG)}" class="cart-item-img" alt="${escapeHtml(item.nombre)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
         <div class="cart-item-details">
-          <h4 class="cart-item-title" title="${escapeHtml(item.nombre)}">${escapeHtml(item.nombre)}</h4>
+          <h3 class="cart-item-title" title="${escapeHtml(item.nombre)}">${escapeHtml(item.nombre)}</h3>
           <div class="cart-item-price tabular-nums">$${formatPrice(unitPrice)} c/u</div>
           ${wholesaleCueHtml}
           
@@ -916,6 +946,17 @@
     if (DOM.inlineResetBtn) {
       DOM.inlineResetBtn.addEventListener('click', resetAllFilters);
     }
+
+    document.querySelectorAll('[data-jump-category]').forEach(link => {
+      link.addEventListener('click', () => {
+        const cat = link.getAttribute('data-jump-category');
+        if (cat) {
+          state.activeCategory = cat;
+          updateActiveCategoryUI();
+          applyFilters();
+        }
+      });
+    });
 
     if (DOM.closeModalBtn) DOM.closeModalBtn.addEventListener('click', closeProductModal);
     if (DOM.productModal) {

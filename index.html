@@ -45,6 +45,14 @@
         </div>
       </a>
 
+      <!-- Navegación Principal a Secciones -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#que-ofrece" class="nav-link">Qué ofrece</a>
+        <a href="#por-que-elegirlo" class="nav-link">Por qué elegirnos</a>
+        <a href="#productos" class="nav-link">Productos</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
       <!-- Acciones de Cabecera -->
       <div class="header-actions">
         <!-- Enlace rápido a WhatsApp -->
@@ -100,76 +108,186 @@
     </div>
   </section>
 
-  <!-- Contenido Principal: Filtros y Catálogo -->
+  <!-- Contenido Principal -->
   <main class="container main-content">
 
-    <!-- Navegación de Categorías -->
-    <nav class="categories-bar" aria-label="Categorías de productos">
-      <div class="categories-scroll" id="categoriesNav">
-        <button class="cat-pill active" data-category="all">
-          Todos los insumos <span class="cat-counter" id="totalCountBadge">0</span>
-        </button>
-        <!-- Categorías inyectadas por JS -->
+    <!-- Sección 1: Qué ofrece -->
+    <section id="que-ofrece" class="info-section" aria-labelledby="headingQueOfrece">
+      <div class="section-header">
+        <h2 id="headingQueOfrece" class="section-heading">Qué ofrece D-BEAUTY</h2>
+        <p class="section-lead">
+          Comercializadora y distribuidora integral de insumos, herramientas y mobiliario profesional organizados en seis líneas especializadas para tu salón, estética o cabina.
+        </p>
       </div>
-    </nav>
-
-    <!-- Barra de Búsqueda y Filtros de Precisión -->
-    <section class="toolbar-section" aria-label="Herramientas de búsqueda y filtrado">
-      <div class="search-box">
-        <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Buscar por producto, marca o código SKU..." aria-label="Buscar productos">
-        <button id="clearSearchBtn" class="clear-btn" style="display:none;" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
-      </div>
-
-      <div class="toolbar-filters">
-        <!-- Filtro por Marca -->
-        <select id="brandSelect" class="filter-select" aria-label="Filtrar por marca">
-          <option value="all">Todas las marcas</option>
-        </select>
-
-        <!-- Filtro por Stock -->
-        <select id="stockSelect" class="filter-select" aria-label="Filtrar por disponibilidad de inventario">
-          <option value="all">Todo el inventario</option>
-          <option value="disponible">Solo en existencia</option>
-          <option value="agotado">Agotados (pedido bajo demanda)</option>
-        </select>
-
-        <!-- Ordenamiento -->
-        <select id="sortSelect" class="filter-select" aria-label="Ordenar productos">
-          <option value="destacados">Destacados de cabina</option>
-          <option value="precio-asc">Precio: menor a mayor</option>
-          <option value="precio-desc">Precio: mayor a menor</option>
-          <option value="nombre-asc">Nombre alfabético A-Z</option>
-        </select>
+      <div class="offers-grid">
+        <article class="offer-card">
+          <h3>Lashing (Pestañas)</h3>
+          <p>Blisters de pestañas tecnológicas, mink y volumen ruso, adhesivos profesionales, primers, bonder, removedores, pinzas de precisión, parches de hidrogel y cepillos desechables.</p>
+          <a href="#productos" class="offer-link" data-jump-category="lashing">Ver línea Lashing</a>
+        </article>
+        <article class="offer-card">
+          <h3>Brows (Cejas)</h3>
+          <p>Tintes especiales, henna orgánica, kits de laminado de cejas, perfiladores, calibradores de visagismo y pastas de diseño para micropigmentación.</p>
+          <a href="#productos" class="offer-link" data-jump-category="brows">Ver línea Brows</a>
+        </article>
+        <article class="offer-card">
+          <h3>Uñas &amp; Manicura</h3>
+          <p>Acrílicos, monómeros de bajo olor, gel semipermanente, bases y top coats, lámparas UV/LED, pinceles kolinsky, drill, fresas, sanitizantes y decoración.</p>
+          <a href="#productos" class="offer-link" data-jump-category="unas">Ver línea Uñas</a>
+        </article>
+        <article class="offer-card">
+          <h3>Cabello &amp; Cuidado Capilar</h3>
+          <p>Tratamientos de reestructuración, botox capilar, keratina, tintes, decolorantes, protectores térmicos, planchas, secadoras profesionales y tijeras.</p>
+          <a href="#productos" class="offer-link" data-jump-category="cabello">Ver línea Cabello</a>
+        </article>
+        <article class="offer-card">
+          <h3>Mobiliario &amp; Aparatología</h3>
+          <p>Camillas ergonómicas para lashistas y spa, lámparas media luna (Half Moon), aros de luz, carritos auxiliares de servicio y bancos hidráulicos.</p>
+          <a href="#productos" class="offer-link" data-jump-category="mobiliario">Ver línea Mobiliario</a>
+        </article>
+        <article class="offer-card">
+          <h3>Skincare Facial &amp; Spa</h3>
+          <p>Limpiadores faciales, tónicos equilibrantes, sueros hidratantes, mascarillas hidroplásticas, bloqueadores solares y aparatología facial básica.</p>
+          <a href="#productos" class="offer-link" data-jump-category="skincare">Ver línea Skincare</a>
+        </article>
       </div>
     </section>
 
-    <!-- Indicador de Resultados Activos -->
-    <div class="results-info" id="resultsInfo" aria-live="polite">
-      <span id="resultsCountText">Cargando catálogo...</span>
-      <button type="button" class="btn-clear-filters" id="inlineResetBtn" style="display:none;">Limpiar filtros</button>
-    </div>
-
-    <!-- Cuadrícula de Productos -->
-    <section class="products-grid" id="productsGrid" aria-label="Lista de productos del catálogo">
-      <!-- Tarjetas renderizadas con JavaScript -->
+    <!-- Sección 2: Por qué elegirlo -->
+    <section id="por-que-elegirlo" class="info-section info-section--soft" aria-labelledby="headingPorQueElegirlo">
+      <div class="section-header">
+        <h2 id="headingPorQueElegirlo" class="section-heading">Por qué elegir D-BEAUTY</h2>
+        <p class="section-lead">
+          Diseñado para dueñas de negocios de belleza que necesitan un proveedor confiable, rápido y transparente para mantener su cabina siempre surtida.
+        </p>
+      </div>
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <h3>Todo en un solo lugar</h3>
+          <p>Centraliza consumibles, herramientas y mobiliario en una sola orden de compra sin depender de múltiples proveedores.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>Entregas rápidas y fiables</h3>
+          <p>Reparto ágil el mismo día para urgencias locales en cabina y envíos exprés nacionales de 1 a 3 días hábiles.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>Atención directa por WhatsApp</h3>
+          <p>Trato humano de persona a persona para negociar precios de mayoreo, resolver dudas técnicas y coordinar tu envío.</p>
+        </article>
+        <article class="benefit-card">
+          <h3>Transparencia en precios</h3>
+          <p>Catálogo abierto con precios de menudeo visibles, stock actualizado y cotizaciones claras por volumen.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- Estado Vacío -->
-    <div class="empty-state" id="emptyState" style="display: none;">
-      <div class="empty-icon-wrap">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
+    <!-- Sección 3: Productos / Catálogo -->
+    <section id="productos" class="catalog-section" aria-labelledby="headingProductos">
+      <div class="section-header">
+        <h2 id="headingProductos" class="section-heading">Catálogo de Productos</h2>
+        <p class="section-lead">
+          Explora nuestro inventario activo, filtra por línea o marca y arma tu lista para cotizar al instante por WhatsApp.
+        </p>
       </div>
-      <h2>No encontramos insumos con ese criterio</h2>
-      <p>Verifica la ortografía o intenta buscar en otra categoría.</p>
-      <button class="btn btn-primary" id="resetFiltersBtn">Restablecer filtros</button>
-    </div>
+
+      <!-- Navegación de Categorías -->
+      <nav class="categories-bar" aria-label="Categorías de productos">
+        <div class="categories-scroll" id="categoriesNav">
+          <button class="cat-pill active" data-category="all">
+            Todos los insumos <span class="cat-counter" id="totalCountBadge">0</span>
+          </button>
+          <!-- Categorías inyectadas por JS -->
+        </div>
+      </nav>
+
+      <!-- Barra de Búsqueda y Filtros de Precisión -->
+      <div class="toolbar-section" role="search" aria-label="Herramientas de búsqueda y filtrado">
+        <div class="search-box">
+          <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Buscar por producto, marca o código SKU..." aria-label="Buscar productos">
+          <button id="clearSearchBtn" class="clear-btn" style="display:none;" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
+        </div>
+
+        <div class="toolbar-filters">
+          <!-- Filtro por Marca -->
+          <select id="brandSelect" class="filter-select" aria-label="Filtrar por marca">
+            <option value="all">Todas las marcas</option>
+          </select>
+
+          <!-- Filtro por Stock -->
+          <select id="stockSelect" class="filter-select" aria-label="Filtrar por disponibilidad de inventario">
+            <option value="all">Todo el inventario</option>
+            <option value="disponible">Solo en existencia</option>
+            <option value="agotado">Agotados (pedido bajo demanda)</option>
+          </select>
+
+          <!-- Ordenamiento -->
+          <select id="sortSelect" class="filter-select" aria-label="Ordenar productos">
+            <option value="destacados">Destacados de cabina</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre-asc">Nombre alfabético A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Indicador de Resultados Activos -->
+      <div class="results-info" id="resultsInfo" aria-live="polite">
+        <span id="resultsCountText">Cargando catálogo...</span>
+        <button type="button" class="btn-clear-filters" id="inlineResetBtn" style="display:none;">Limpiar filtros</button>
+      </div>
+
+      <!-- Cuadrícula de Productos -->
+      <div class="products-grid" id="productsGrid" aria-label="Lista de productos del catálogo">
+        <!-- Tarjetas renderizadas con JavaScript -->
+      </div>
+
+      <!-- Estado Vacío -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-icon-wrap">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <h3>No encontramos insumos con ese criterio</h3>
+        <p>Verifica la ortografía o intenta buscar en otra categoría.</p>
+        <button class="btn btn-primary" id="resetFiltersBtn">Restablecer filtros</button>
+      </div>
+    </section>
+
+    <!-- Sección 4: Contacto -->
+    <section id="contacto" class="info-section contact-section" aria-labelledby="headingContacto">
+      <div class="section-header">
+        <h2 id="headingContacto" class="section-heading">Contacto y Atención Directa</h2>
+        <p class="section-lead">
+          ¿Necesitas cotización especial de mayoreo, asesoría técnica de productos o envío urgente para tu cabina? Escríbenos directamente.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>WhatsApp Directo</h3>
+          <p id="contactPhoneText">Teléfono: +52 1 55 1234 5678</p>
+          <p>Cotizaciones de mayoreo, pedidos bajo demanda y seguimiento de entregas en un solo canal.</p>
+          <a href="#" id="contactWaBtn" class="btn btn-contact-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </article>
+        <article class="contact-card">
+          <h3>Horario y Cobertura</h3>
+          <p id="contactHoursText">Horario: Lunes a Sábado: 9:00 AM - 7:00 PM</p>
+          <p id="contactLocationText">Cobertura: Entregas locales rápidas &amp; Envíos a todo México</p>
+          <p>Correo: <a href="mailto:contacto@dbeauty.mx" id="contactEmailLink" class="contact-email-link">contacto@dbeauty.mx</a></p>
+        </article>
+        <article class="contact-card">
+          <h3>Envíos y Formas de Pago</h3>
+          <p id="contactLocalPolicy">Local: Entregas express en tu salón el mismo día en pedidos antes de las 2:00 PM.</p>
+          <p id="contactNationalPolicy">Nacional: Envíos nacionales express vía paquetería (1 a 3 días hábiles).</p>
+          <p>Pagos por transferencia electrónica, depósito o contra-entrega local.</p>
+        </article>
+      </div>
+    </section>
 
   </main>
 

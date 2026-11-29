@@ -1,0 +1,157 @@
+# Especificaciones Técnicas y Funcionales (specs.md) — D-BEAUTY
+
+> **Proyecto:** D-BEAUTY (*Lashes, brows & more*)  
+> **Tipo:** Catálogo web estático con cotizador vía WhatsApp y administración *Markdown-First*  
+> **Documentos relacionados:** [CONTEXT.md](CONTEXT.md) · [PRODUCT.md](PRODUCT.md) · [DESIGN.md](DESIGN.md) · [README.md](README.md)
+
+---
+
+## 1. Propósito y Usuarios
+
+D-BEAUTY es una distribuidora de insumos, herramientas y mobiliario de belleza profesional. El catálogo web centraliza los productos en un solo lugar para agilizar pedidos con entrega rápida y cierre personalizado por WhatsApp.
+
+- **Cliente B2B (Principal):** Dueñas de salones, estéticas, estudios de *lashes*/*brows*, técnicas en uñas y cosmetólogas que buscan surtido confiable, precios de mayoreo y envíos rápidos.
+- **Cliente B2C (Secundario):** Consumidoras finales interesadas en productos de grado profesional a precio de menudeo.
+- **Administrador:** Gestiona catálogo, precios, stock y datos de contacto editando únicamente archivos Markdown (`.md`) en `content/`.
+
+---
+
+## 2. Alcance
+
+### Dentro del Alcance (In-Scope)
+- Catálogo web responsivo (móvil y escritorio) con carga directa local (`index.html`) o mediante servidor estático.
+- Compilación de archivos `.md` a datos estructurados mediante `build.py` (sin dependencias externas de Python).
+- Filtrado por categoría, marca, disponibilidad y búsqueda por texto, además de ordenamiento.
+- Modal de detalle/ficha técnica por producto.
+- Carrito / cotizador lateral con selección de tipo de cliente (`Menudeo` vs `Mayoreo`), cálculo de subtotal y envío formateado a WhatsApp.
+- Visibilidad de productos agotados con consulta bajo demanda por WhatsApp.
+
+### Fuera del Alcance (Out-of-Scope)
+- Pasarelas de pago en línea (Stripe, PayPal, cobros con tarjeta).
+- Registro de usuarios, inicio de sesión o perfiles.
+- Bases de datos externas (SQL/NoSQL) o panel administrativo web.
+
+---
+
+## 3. Arquitectura y Flujo de Datos (*Markdown-First*)
+
+1. **Fuente de verdad (`content/`):**
+   - `content/configuracion/general.md`: configuración general (WhatsApp, textos, políticas de envío, horarios, ubicación, avisos).
+   - `content/productos/<categoria>/*.md`: fichas individuales de productos organizadas en 6 categorías: `lashing`, `brows`, `unas`, `cabello`, `mobiliario`, `skincare`.
+2. **Compilación (`build.py`):**
+   - Lee `content/configuracion/general.md` y todos los `.md` dentro de `content/productos/`.
+   - Genera dos salidas sincronizadas en `data/`:
+     - `data/catalog.json` (consumo por `fetch` en servidor).
+     - `data/catalog.js` (expone `window.__CATALOG_DATA__` para funcionamiento offline / doble clic directo sobre `index.html`).
+   - Soporta servidor local de pruebas con `python build.py --serve` en `http://localhost:8000`.
+3. **Frontend (`index.html`, `styles.css`, `app.js`):**
+   - Intenta leer `window.__CATALOG_DATA__`; si no está disponible, realiza `fetch('data/catalog.json')`.
+
+---
+
+## 4. Esquema de Producto (Frontmatter + Contenido)
+
+Cada archivo `.md` en `content/productos/<categoria>/` debe seguir esta estructura:
+
+```markdown
+---
+id: "LASH-001"
+nombre: "Nombre del Producto"
+categoria: "lashing"               # lashing | brows | unas | cabello | mobiliario | skincare
+marca: "Marca"
+precio_menudeo: 320
+precio_mayoreo_sugerido: 260
+piezas_minimo_mayoreo: 3
+estatus: "disponible"              # disponible | agotado
+imagen_url: "https://..."
+destacado: true                    # true | false
+---
+
+### Descripción del Producto
+Texto descriptivo del producto.
+
+### Especificaciones
+* **Etiqueta:** Valor
+```
+
+**Reglas de respaldo en compilación (`build.py`):**
+- Si falta `categoria`, se infiere del nombre de la carpeta contenedora.
+- Si falta `estatus`, toma `"disponible"`.
+- Si falta `destacado`, toma `false`.
+
+---
+
+## 5. Requisitos Funcionales
+
+### RF-01: Navegación, Búsqueda y Filtros
+- Navegación por las 6 categorías principales más opción `Todas`.
+- Búsqueda por texto libre sobre los productos del catálogo (con botón para limpiar búsqueda).
+- Filtros combinables por **marca** y **disponibilidad/stock**.
+- Selector de **ordenamiento** (por defecto `destacados`).
+- Contador visible de resultados filtrados y acción para restablecer filtros cuando no haya coincidencias.
+
+### RF-02: Tarjetas de Producto y Regla de Agotados
+- Cada tarjeta muestra imagen (con *placeholder* SVG si falla o falta URL), marca, nombre, precio de menudeo e indicador de mayoreo/destacado.
+- **Productos disponibles (`estatus: "disponible"`):** permiten agregar al cotizador y abrir la ficha técnica.
+- **Productos agotados (`estatus: "agotado"`):** permanecen visibles en el catálogo con etiqueta clara de **"Agotado"**, deshabilitan la compra directa al menudeo y ofrecen acción directa para consultar disponibilidad o pedir bajo demanda vía WhatsApp.
+
+### RF-03: Modal de Ficha Técnica
+- Muestra información ampliada del producto, descripción, tabla de especificaciones y selector numérico de cantidad para agregar al cotizador.
+- Debe poder cerrarse con botón dedicado y restaurar el foco adecuadamente.
+
+### RF-04: Carrito / Cotizador y Envío a WhatsApp
+- Cajón lateral (*drawer*) con listado de productos agregados, control de cantidades, eliminación de ítems y vaciado de carrito (con confirmación).
+- Persistencia del carrito en `localStorage` del navegador.
+- Selector de tipo de cliente: **Menudeo** vs **Dueña de Negocio (Mayoreo)**.
+- Campos para **nombre** y **ciudad/ubicación** de envío.
+- Cálculo en tiempo real de subtotal estimado.
+- Generación automática de enlace `https://wa.me/...` con mensaje preformateado que incluye: lista de productos (cantidad, nombre, SKU/ID, precio), total estimado, tipo de cliente y datos de envío.
+
+---
+
+## 6. Requisitos No Funcionales (Diseño, Accesibilidad y Stack)
+
+- **Stack:** HTML5, CSS3, Vanilla JavaScript y Python (librería estándar únicamente). Sin frameworks pesados ni dependencias externas en compilación.
+- **Sistema de Diseño (`DESIGN.md`):**
+  - Paleta: primario `#B25567` / `#7A2E3D`, fondo `#FAF5F5`, superficie `#FFFFFF`, acento dorado `#C5A059`, texto principal `#221B1C`, acción WhatsApp `#25D366`.
+  - Tipografía: *Cormorant Garamond* (títulos/marca) y *Montserrat* (cuerpo/UI) con `tabular-nums` para precios y cifras.
+  - Iconografía vectorial SVG consistente (sin emojis arbitrarios en controles de UI).
+- **Accesibilidad (WCAG AA):**
+  - Contraste mínimo de `4.5:1` en textos principales.
+  - Áreas táctiles mínimas de `44x44px` para botones y controles móviles.
+  - Atributos `alt` descriptivos en imágenes de productos y manejo correcto de foco en modales y *drawer*.
+- **Responsividad:** Cuadrícula fluida (`minmax(270px, 1fr)`) de 1 a 4 columnas y *drawer* adaptado a pantalla completa en móvil / `440px` en escritorio.
+
+---
+
+## 7. Criterios de Aceptación
+
+1. Al ejecutar `python build.py`, todos los archivos `.md` válidos en `content/` se compilan sin errores en `data/catalog.json` y `data/catalog.js`.
+2. Abrir `index.html` directamente (sin servidor) carga el catálogo completo desde `data/catalog.js`.
+3. Los filtros de categoría, marca, stock y búsqueda actualizan la cuadrícula y el contador de resultados correctamente.
+4. Un producto con `estatus: "agotado"` se muestra marcado como agotado, no permite compra directa al menudeo y ofrece consulta por WhatsApp.
+5. El cotizador conserva los artículos tras recargar la página, distingue entre `Menudeo` y `Mayoreo`, y genera una URL `wa.me` válida con el resumen completo del pedido.
+
+---
+
+## 8. Specs por Criterio de Evaluación (Parcial)
+
+### Spec 1: Estructura y jerarquía de contenido (12%)
+
+#### Qué cambia
+- Organizar la estructura de `index.html` (y su renderizado asociado en `app.js`) con una jerarquía clara de encabezados (`h1` -> `h2` -> `h3`) sin saltar niveles.
+- Incorporar secciones semánticas explícitas con `<h2>` en orden lógico:
+  1. **Qué ofrece** (resumen de líneas de insumos y mobiliario desde `CONTEXT.md` / `general.md`).
+  2. **Por qué elegirlo** (diferenciadores y propuesta de valor real desde `CONTEXT.md`).
+  3. **Productos o servicios** (catálogo de productos con `<h2>` de sección antes de las tarjetas `<h3>`).
+  4. **Contacto** (sección dedicada con datos de atención, horario, cobertura y WhatsApp desde `general.md`).
+- Agregar un menú de navegación con enlaces internos (`href="#..."`) que lleven a cada una de estas secciones.
+- Asegurar que en el cotizador y demás bloques no se salten niveles de encabezado (por ejemplo, evitar pasar de `<h2>` a `<h4>`).
+
+#### Listo cuando
+- Un solo `<h1>` que dice qué ofrece el negocio.
+- Secciones con `<h2>` en orden lógico: qué ofrece, por qué elegirlo, productos o servicios, contacto.
+- Subtítulos `<h3>` dentro de sus secciones, sin saltarse niveles.
+- Etiquetas semánticas: `header`, `nav`, `main`, `section` y `footer`.
+- El menú o los enlaces internos llevan a cada sección.
+- El contenido sale de su inventario de productos o su lista de servicios y de su archivo de contexto, no es relleno.

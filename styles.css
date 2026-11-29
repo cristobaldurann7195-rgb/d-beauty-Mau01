@@ -100,6 +100,11 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--color-bg);
@@ -224,6 +229,30 @@ button, input, select {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-gray-dark);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--color-rose-700);
+  background-color: var(--color-rose-50);
 }
 
 .btn-wa-header {
@@ -628,7 +657,12 @@ button, input, select {
   border: 1px solid rgba(114, 98, 101, 0.25);
 }
 
-.card-body {
+.card-html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -1527,9 +1561,158 @@ button, input, select {
 }
 
 /* ==========================================================================
+   Secciones de Contenido (Qué ofrece, Por qué elegirlo, Catálogo, Contacto)
+   ========================================================================== */
+.info-section,
+.catalog-section {
+  padding: 40px 0;
+}
+
+.info-section--soft {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  margin: 12px 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.section-lead {
+  font-size: 0.96rem;
+  color: var(--color-gray-dark);
+  max-width: 720px;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.offer-card,
+.benefit-card,
+.contact-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.offer-card:hover,
+.benefit-card:hover,
+.contact-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-rose-200);
+}
+
+.offer-card h3,
+.benefit-card h3,
+.contact-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-rose-900);
+  line-height: 1.25;
+}
+
+.offer-card p,
+.benefit-card p,
+.contact-card p {
+  font-size: 0.9rem;
+  color: var(--color-gray-dark);
+  line-height: 1.55;
+}
+
+.offer-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-rose-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.offer-link:hover {
+  color: var(--color-rose-900);
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.benefit-card {
+  background-color: var(--color-surface-soft);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.btn-contact-wa {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-whatsapp);
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-contact-wa:hover {
+  background-color: var(--color-whatsapp-dark);
+}
+
+.contact-email-link {
+  color: var(--color-rose-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
    Media Queries Responsivas
    ========================================================================== */
 @media (max-width: 900px) {
+  .header-container {
+    flex-wrap: wrap;
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+  }
   .hero-title {
     font-size: 2.3rem;
   }
