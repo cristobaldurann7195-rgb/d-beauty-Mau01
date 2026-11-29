@@ -7,14 +7,20 @@
   /* Paleta cromática principal */
   --color-bg: #FAF5F5;
   --color-surface: #FFFFFF;
+  --color-white: #FFFFFF;
   --color-surface-soft: #FFF9F9;
+  --color-card-out-bg: #FAF8F8;
+  --color-img-bg: #F8EDED;
   
+  --color-hero-glow: #FFF0F3;
   --color-rose-50: #FFF0F2;
   --color-rose-100: #FCE3E7;
   --color-rose-200: #F7C5CD;
   --color-rose-500: #C76B7D;
   --color-rose-600: #B25567;
   --color-rose-700: #8C3748;
+  --color-rose-750: #9E4556;
+  --color-rose-800: #7A2E3D;
   --color-rose-900: #591D28;
 
   --color-gold-300: #E4C88A;
@@ -24,9 +30,15 @@
 
   --color-dark: #221B1C;
   --color-gray-dark: #473E40;
-  --color-gray: #786C6F;
+  --color-gray: #615659;
   --color-gray-light: #E7DEE0;
   --color-border: #EFE4E6;
+  --color-danger: #DC2626;
+
+  --color-footer-text: #F7F3F4;
+  --color-footer-muted: #B5A8AB;
+  --color-footer-list: #D3C8CA;
+  --color-footer-copy: #9E9194;
 
   --color-whatsapp: #128C43;
   --color-whatsapp-dark: #0E7035;
@@ -146,8 +158,8 @@ button, input, select {
    Barra Superior de Avisos
    ========================================================================== */
 .announcement-bar {
-  background: linear-gradient(90deg, #7A2E3D, #9E4556, #7A2E3D);
-  color: #FFFFFF;
+  background: linear-gradient(90deg, var(--color-rose-800), var(--color-rose-750), var(--color-rose-800));
+  color: var(--color-white);
   padding: 9px 16px;
   font-size: 0.84rem;
   font-weight: 500;
@@ -280,7 +292,7 @@ button, input, select {
   align-items: center;
   gap: 8px;
   background-color: var(--color-dark);
-  color: #FFFFFF;
+  color: var(--color-white);
   border: none;
   padding: 10px 20px;
   border-radius: var(--radius-full);
@@ -315,7 +327,7 @@ button, input, select {
    Hero Section (Sin kickers / Sin decoraciones vacías)
    ========================================================================== */
 .hero-section {
-  background: radial-gradient(circle at 85% 15%, #FFF0F3 0%, #FAF5F5 65%);
+  background: radial-gradient(circle at 85% 15%, var(--color-hero-glow) 0%, var(--color-bg) 65%);
   padding: 56px 0 44px;
   border-bottom: 1px solid var(--color-border);
 }
@@ -359,7 +371,7 @@ button, input, select {
   padding: 12px 26px;
   border-radius: var(--radius-full);
   background-color: var(--color-whatsapp);
-  color: #FFFFFF;
+  color: var(--color-white);
   font-size: 0.96rem;
   font-weight: 700;
   box-shadow: var(--shadow-md);
@@ -470,7 +482,7 @@ button, input, select {
 .cat-pill.active {
   background-color: var(--color-rose-600);
   border-color: var(--color-rose-600);
-  color: #FFFFFF;
+  color: var(--color-white);
   box-shadow: 0 4px 14px rgba(178, 85, 103, 0.32);
 }
 
@@ -484,7 +496,7 @@ button, input, select {
 
 .cat-pill.active .cat-counter {
   background: rgba(255, 255, 255, 0.25);
-  color: #FFFFFF;
+  color: var(--color-white);
 }
 
 /* Barra de Herramientas */
@@ -638,7 +650,7 @@ button, input, select {
 }
 
 .product-card.is-out-of-stock {
-  background-color: #FAF8F8;
+  background-color: var(--color-card-out-bg);
   border-color: var(--color-border);
 }
 
@@ -650,7 +662,7 @@ button, input, select {
   position: relative;
   width: 100%;
   padding-top: 82%;
-  background-color: #F8EDED;
+  background-color: var(--color-img-bg);
   overflow: hidden;
   cursor: pointer;
 }
@@ -839,7 +851,7 @@ body {
 .btn-add-cart {
   flex: 1;
   background-color: var(--color-dark);
-  color: #FFFFFF;
+  color: var(--color-white);
 }
 
 .btn-add-cart:hover {
@@ -906,7 +918,7 @@ body {
 
 .btn-primary {
   background-color: var(--color-rose-600);
-  color: #FFFFFF;
+  color: var(--color-white);
   border-radius: var(--radius-full);
   padding: 11px 26px;
 }
@@ -976,7 +988,7 @@ body {
 .modal-img-wrap {
   border-radius: var(--radius-md);
   overflow: hidden;
-  background-color: #F8EDED;
+  background-color: var(--color-img-bg);
   height: 100%;
   min-height: 340px;
   max-height: 480px;
@@ -1224,7 +1236,7 @@ body {
   height: 68px;
   border-radius: var(--radius-sm);
   object-fit: cover;
-  background-color: #F8EDED;
+  background-color: var(--color-img-bg);
   flex-shrink: 0;
 }
 
@@ -1312,7 +1324,7 @@ body {
 }
 
 .cart-item-remove:hover {
-  color: #DC2626;
+  color: var(--color-danger);
 }
 
 .cart-footer {
@@ -1444,7 +1456,7 @@ body {
 .btn-whatsapp-checkout {
   width: 100%;
   background-color: var(--color-whatsapp);
-  color: #FFFFFF;
+  color: var(--color-white);
   padding: 14px 20px;
   border-radius: var(--radius-full);
   font-size: 0.95rem;
@@ -1473,7 +1485,7 @@ body {
 }
 
 .btn-clear-cart:hover {
-  color: #DC2626;
+  color: var(--color-danger);
 }
 
 /* ==========================================================================
@@ -1484,7 +1496,7 @@ body {
   bottom: 26px;
   right: 26px;
   background-color: var(--color-whatsapp);
-  color: #FFFFFF;
+  color: var(--color-white);
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -1505,7 +1517,7 @@ body {
   position: absolute;
   right: 72px;
   background: var(--color-dark);
-  color: #FFFFFF;
+  color: var(--color-white);
   padding: 6px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
@@ -1537,7 +1549,7 @@ body {
 
 .toast {
   background: var(--color-dark);
-  color: #FFFFFF;
+  color: var(--color-white);
   padding: 12px 20px;
   border-radius: var(--radius-md);
   font-size: 0.86rem;
@@ -1554,7 +1566,7 @@ body {
    ========================================================================== */
 .site-footer {
   background-color: var(--color-dark);
-  color: #F7F3F4;
+  color: var(--color-footer-text);
   padding-top: 54px;
   border-top: 3px solid var(--color-gold-500);
 }
@@ -1570,7 +1582,7 @@ body {
   font-family: var(--font-serif);
   font-size: 1.95rem;
   letter-spacing: 0.05em;
-  color: #FFFFFF;
+  color: var(--color-white);
   margin-bottom: 4px;
 }
 
@@ -1584,7 +1596,7 @@ body {
 
 .footer-desc {
   font-size: 0.86rem;
-  color: #B5A8AB;
+  color: var(--color-footer-muted);
   line-height: 1.6;
 }
 
@@ -1592,7 +1604,7 @@ body {
   font-size: 0.92rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #FFFFFF;
+  color: var(--color-white);
   margin-bottom: 16px;
 }
 
@@ -1602,19 +1614,19 @@ body {
   flex-direction: column;
   gap: 10px;
   font-size: 0.85rem;
-  color: #D3C8CA;
+  color: var(--color-footer-list);
   line-height: 1.55;
 }
 
 .footer-list strong {
-  color: #FFFFFF;
+  color: var(--color-white);
 }
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 20px 0;
   font-size: 0.8rem;
-  color: #9E9194;
+  color: var(--color-footer-copy);
   text-align: center;
 }
 
@@ -1740,7 +1752,7 @@ body {
   padding: 10px 20px;
   border-radius: var(--radius-full);
   background-color: var(--color-whatsapp);
-  color: #FFFFFF;
+  color: var(--color-white);
   font-size: 0.88rem;
   font-weight: 600;
   transition: var(--transition);

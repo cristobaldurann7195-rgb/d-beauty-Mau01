@@ -171,3 +171,20 @@ Texto descriptivo del producto.
 - El texto del botón dice qué pasa al pulsarlo (por ejemplo, "Pedir por WhatsApp" en una tienda o "Agendar una cita" en un servicio), no "Haz clic aquí".
 - Funciona: abre WhatsApp, llamada o correo reales, o el dato dice `[PENDIENTE]`.
 - Se repite al final de la página.
+
+---
+
+### Spec 3: Diseño visual (15%)
+
+#### Qué cambia
+- Centralizar en `:root` ([styles.css](styles.css)) todas las variables de color (`--color-white`, `--color-card-out-bg`, `--color-img-bg`, `--color-hero-glow`, `--color-rose-750`, `--color-rose-800`, `--color-danger`, `--color-footer-text`, `--color-footer-muted`, `--color-footer-list`, `--color-footer-copy`) y reemplazar las 27 apariciones de colores hexadecimales sueltos fuera de `:root`, manteniendo coherencia total con la paleta rosa, blanco, negro y dorado de [CONTEXT.md](CONTEXT.md) y [DESIGN.md](DESIGN.md).
+- Ajustar `--color-gray` a `#615659` para reforzar el contraste WCAG AA en textos secundarios sobre fondos claros.
+- Confirmar que la jerarquía tipográfica (máximo 2 familias: *Cormorant Garamond* y *Montserrat*), el espaciado entre secciones, el contraste en textos/botones y la proporción consistente de imágenes (`object-fit: cover` + *placeholder* SVG) se mantengan en desktop y móvil.
+
+#### Listo cuando
+- Jerarquía visual: título, subtítulo y texto tienen tamaños distintos y lo importante se lee primero.
+- Espacio en blanco: las secciones respiran, sin bloques pegados.
+- Contraste: el texto se lee sobre su fondo, botones incluidos.
+- No más de dos tipografías, y legibles.
+- Colores en variables en `:root`, y coinciden con su archivo de contexto.
+- Imágenes de calidad y proporción consistente, o marcadores claros.
