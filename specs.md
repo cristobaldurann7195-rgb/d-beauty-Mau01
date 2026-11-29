@@ -188,3 +188,20 @@ Texto descriptivo del producto.
 - No más de dos tipografías, y legibles.
 - Colores en variables en `:root`, y coinciden con su archivo de contexto.
 - Imágenes de calidad y proporción consistente, o marcadores claros.
+
+---
+
+### Spec 4: Responsivo (10%)
+
+#### Qué cambia
+- Asegurar en [styles.css](styles.css) un área táctil mínima de `44px` en todos los controles e interactivos (`.cat-pill`, `.clear-btn`, `.filter-select`, `.btn`, `.contact-email-link`, y en móvil `.btn-wa-header` y `.cart-trigger-btn`).
+- Establecer `font-size: 1rem` (16px) en `.search-box input` y, en `@media (max-width: 640px)`, en `.filter-select` y `.form-input` para evitar zoom automático en iOS y facilitar la lectura sin hacer zoom.
+- Agregar `overflow-x: clip` en `html` y optimizar la distribución en tableta (`~768px`) con `.footer-container` en `repeat(2, 1fr)` entre `641px` y `900px` y `1fr` en `<= 640px`.
+
+#### Listo cuando
+- Sin scroll horizontal en celular.
+- El menú se usa en celular (visible o hamburguesa).
+- El texto se lee sin hacer zoom.
+- Columnas e imágenes se adaptan, sin cortes.
+- Botones y enlaces fáciles de pulsar con el dedo.
+- Se ve bien en una ventana de tableta (unos 768 px de ancho).
